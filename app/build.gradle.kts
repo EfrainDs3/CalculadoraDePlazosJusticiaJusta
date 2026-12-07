@@ -1,5 +1,6 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.gradle.api.tasks.bundling.AbstractArchiveTask
+import groovy.json.JsonSlurper
 
 plugins {
     alias(libs.plugins.android.application)
@@ -15,6 +16,7 @@ android {
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     buildFeatures {
+        resValues = true
         viewBinding = true
         compose = true
     }
@@ -26,7 +28,15 @@ android {
         versionCode = 24401
         versionName = "2.4.4"
         testInstrumentationRunner = "com.thomaskuenneth.tkweek.HiltTestRunner"
+        val brandConfig = JsonSlurper().parseText(providers.fileContents(rootProject.layout.projectDirectory.file("config/brand.json")).asText.get()) as Map<*, *>
+        val brandName = (brandConfig["brandName"] as String).also {
+            require(it.isNotBlank()) { "config/brand.json: brandName no debe estar vacío" }
+        }.replace("\\", "\\\\").replace("\"", "\\\"").replace("'", "\\'")
+            .replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        resValue("string", "calculator_brand", "\"$brandName\"")
     }
+
+    sourceSets.getByName("main").assets.srcDir(rootProject.file("config"))
 
     buildTypes {
         debug {

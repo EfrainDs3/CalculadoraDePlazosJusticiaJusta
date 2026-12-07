@@ -109,3 +109,11 @@ baselineprofile/build/
 # Local IDE and agent state
 /.idea/
 /.github/modernize/
+
+# Local validation tools and generated delivery artifacts
+.venv/
+.qa/
+delivery/
+web/download/dist/
+__pycache__/
+*.pyc

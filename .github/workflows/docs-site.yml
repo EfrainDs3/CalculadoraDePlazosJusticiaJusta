@@ -1,56 +1,31 @@
-name: Build and Deploy Docs
+name: Prepare Download Page
 
 on:
   workflow_dispatch:
   workflow_call:
 
+permissions:
+  contents: read
+
 jobs:
   docs:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Install sshpass
+      - name: Build portable download page and QR
         run: |
-          sudo apt-get update
-          sudo apt-get install -y sshpass
+          python3 -m venv .venv-download
+          .venv-download/bin/python -m pip install -r scripts/requirements-download.txt
+          .venv-download/bin/python scripts/build_download.py
 
-      - name: Set up Ruby
-        uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199 # v1.338.0
+      - name: Save page for the client's website
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          ruby-version: '3.3'
-          bundler-cache: true
-          working-directory: docs
-
-      - name: Build Jekyll site
-        run: bundle exec jekyll build
-        working-directory: docs
-
-      - name: Deploy site via rsync
-        env:
-          SSHPASS: ${{ secrets.RSYNC_PASSWORD }}
-        run: |
-          if [ -z "$SSHPASS" ]; then
-            echo "Error: RSYNC_PASSWORD secret is not set"
-            exit 1
-          fi
-
-          set +e
-          sshpass -e rsync -avz --progress --exclude='.git/' \
-            -e "ssh -o StrictHostKeyChecking=accept-new" \
-            docs/_site/ \
-            su525639@access-5019329309.webspace-host.com:tkweek
-          RSYNC_EXIT_CODE=$?
-          set -e
-
-          if [ "$RSYNC_EXIT_CODE" -ne 0 ]; then
-            echo "Error: rsync failed with exit code $RSYNC_EXIT_CODE"
-            exit "$RSYNC_EXIT_CODE"
-          fi
-
-          echo "rsync completed successfully"
+          name: download-page
+          path: web/download/dist/
+          if-no-files-found: error
+          retention-days: 14

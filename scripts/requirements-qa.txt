@@ -1,0 +1,3 @@
+-r requirements-download.txt
+opencv-python-headless==5.1.0.95
+playwright==1.65.3

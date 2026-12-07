@@ -33,7 +33,7 @@ class TKWeekApplication : TKWeekBaseApplication() {
     override fun onCreate() {
         super.onCreate()
         DynamicColors.applyToActivitiesIfAvailable(this)
-        BootCompleteReceiver.startAlarm(this, true)
+        // The procedural calculator has no background alarms or personal-data access.
         // Clean up some settings from older versions
         val prefs =
             getSharedPreferences("PickCountriesPreference", MODE_PRIVATE)

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Calculadora gratuita de plazos de investigación preparatoria penal del Perú. Para Android, sin registro.">
+  <meta name="theme-color" content="#164a40">
+  <link rel="icon" href="data:,">
+  <title>Calculadora de plazos procesales</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="config.js"></script>
+  <script defer src="page.js"></script>
+</head>
+<body>
+  <header><a class="brand" href="#inicio" data-brand>Justicia Justa</a><span>RECURSOS JURÍDICOS · PERÚ</span></header>
+  <main id="inicio">
+    <p class="eyebrow">GRATUITA · PARA ANDROID</p>
+    <h1>Calculadora de<br>plazos procesales</h1>
+    <p class="intro">Consulta el vencimiento calendario de una investigación preparatoria penal. Una herramienta de <strong data-brand>Justicia Justa</strong> para tener las fechas claras.</p>
+    <section class="download" aria-label="Descarga de la aplicación">
+      <div>
+        <h2>Llévala en tu celular.</h2>
+        <p>Sin registro. Sin conexión para calcular. Sin guardar tus expedientes.</p>
+        <a id="download" class="button" aria-disabled="true" role="link">Descargar para Android</a>
+        <p id="download-status" role="status" class="note">La descarga estará disponible próximamente.</p>
+        <p class="note">Android 7.0 o posterior · Archivo APK</p>
+      </div>
+      <figure class="qr">
+        <img id="qr" width="200" height="200" alt="QR para abrir esta página de descarga" hidden>
+        <div id="qr-pending" class="qr-pending">El QR estará disponible al publicar la página.</div>
+        <figcaption>Escanea para abrir esta misma página.</figcaption>
+        <a id="public-url" hidden></a>
+      </figure>
+    </section>
+    <section aria-labelledby="alcance" class="scope">
+      <h2 id="alcance">Los plazos, a la vista.</h2>
+      <dl>
+        <div><dt>Ordinaria</dt><dd>120 días naturales</dd></div>
+        <div><dt>Compleja</dt><dd>8 meses calendario</dd></div>
+        <div><dt>Prórroga ordinaria concedida</dt><dd>De 1 a 60 días naturales</dd></div>
+      </dl>
+      <p class="note">Base: art. 342 del Código Procesal Penal peruano. El resultado es calendario: los días inhábiles y las suspensiones requieren revisión del expediente. No incluye diligencias preliminares ni crimen organizado.</p>
+      <a class="text-link" href="https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=70003" target="_blank" rel="noopener noreferrer">Consultar la fuente oficial</a>
+    </section>
+    <details><summary>Cómo instalar el APK</summary><p>Descarga el archivo en tu Android y ábrelo. Si el sistema solicita autorización, permite instalar desde el navegador que utilizaste. Puedes revocar ese permiso después de la instalación.</p></details>
+    <noscript><p>Activa JavaScript para ver el enlace de descarga configurado y el QR.</p></noscript>
+  </main>
+  <footer><span data-brand>Justicia Justa</span><span>Basada en TKWeek · <a href="LICENSE.txt">Licencia MIT</a></span></footer>
+</body>
+</html>
