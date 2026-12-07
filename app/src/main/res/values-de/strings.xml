@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <string name="not_successful">%1$s war nicht erfolgreich.</string>
+    <string name="contacts">Kontakte</string>
+    <string name="yes">Ja</string>
+    <string name="no">Nein</string>
+    <string name="today">Heute</string>
+    <string name="tomorrow">Morgen</string>
+    <string name="yesterday">Gestern</string>
+    <plurals name="in_x_days">
+        <item quantity="one">%1$d Tag</item>
+        <item quantity="other">%1$d Tage</item>
+    </plurals>
+    <plurals name="x_days_ago">
+        <item quantity="one">vor %1$d Tag</item>
+        <item quantity="other">vor %1$d Tagen</item>
+    </plurals>
+    <!-- number_0 -->
+    <string name="dialog_title_error">Es ist ein Fehler aufgetreten</string>
+    <string name="menu_delete">Löschen</string>
+    <string name="settings">Einstellungen</string>
+    <string name="unknown">unbekannt</string>
+    <string name="loading_data">Daten werden geladen</string>
+    <string name="begin">Erster Tag von %1$s</string>
+    <string name="end">Letzter Tag von %1$s</string>
+    <string name="day_x_of_y">Tag %1$d von %2$d %3$s</string>
+    <string name="pixel">Pixel</string>
+    <string name="none">Keine</string>
+    <string name="spring">Frühlingsanfang</string>
+    <string name="summer">Sommeranfang</string>
+    <string name="autumn">Herbstanfang</string>
+    <string name="winter">Winteranfang</string>
+    <string name="hide">Nicht anzeigen</string>
+    <string name="grant">Gestatten</string>
+    <string name="close">Schließen</string>
+    <string name="notes">Notizen</string>
+    <string name="next_year">Nächstes Jahr</string>
+    <string name="previous_year">Vorheriges Jahr</string>
+
+    <!-- Mondphasen -->
+    <string name="new_moon">Neumond</string>
+    <string name="first_quarter">Zunehmender Mond</string>
+    <string name="full_moon">Vollmond</string>
+    <string name="last_quarter">Abnehmender Mond</string>
+
+    <!-- Sternzeichen -->
+    <string name="aries">Widder</string>
+    <string name="taurus">Stier</string>
+    <string name="gemini">Zwillinge</string>
+    <string name="cancer">Krebs</string>
+    <string name="leo">Löwe</string>
+    <string name="virgo">Jungfrau</string>
+    <string name="libra">Waage</string>
+    <string name="scorpius">Skorpion</string>
+    <string name="sagittarius">Schütze</string>
+    <string name="capricornus">Steinbock</string>
+    <string name="aquarius">Wassermann</string>
+    <string name="pisces">Fische</string>
+
+    <!-- TKWeek -->
+    <string name="week_activity_text1">Datum und Woche</string>
+    <string name="week_activity_text2">Nummer der Woche zu einem Datum</string>
+    <string name="days_between_dates_activity_text1">Tage zwischen zwei Daten</string>
+    <string name="days_between_dates_activity_text2">Tage zwischen Beginn- und Enddatum</string>
+    <string name="date_calculator_activity_text1">Datumsrechner</string>
+    <string name="date_calculator_activity_text2">Einem Datum Tage, Wochen, … hinzuaddieren</string>
+    <string name="annual_events_activity_text1">Ereignisse</string>
+    <string name="annual_events_activity_text2">Ereignisse anzeigen und verwalten</string>
+    <string name="about_a_year_activity_text1">Informationen über ein Jahr</string>
+    <string name="about_a_year_activity_text2">Schaltjahr, Freitag der 13., …</string>
+    <string name="about_activity_text1">Über TKWeek</string>
+    <string name="about_activity_text2">Informationen über diese App und das System</string>
+    <string name="calendar_activity_text1">Kalender</string>
+    <string name="calendar_activity_text2">Ein einfacher Kalender</string>
+    <string name="myday_activity_text1">Tagesübersicht</string>
+    <string name="myday_activity_text2">Ereignisse, Termine, Aufgaben und mehr</string>
+
+    <!-- TKWeekPrefsActivity -->
+    <string name="pick_fathersday">Datum des Vatertags wählen</string>
+    <string name="week_activity_hide_allday_events">Ganztägige Android Kalender-Ereignisse ausblenden</string>
+    <string name="week_activity_iso_week_title">ISO-Wochennummern</string>
+    <string name="week_activity_iso_week_summary">Berechnung gemäß dem Standard ISO 8601</string>
+    <string name="pick_churches">Kirchen auswählen</string>
+    <string name="week_activity_hide_builtins_title">Eingebaute Ereignisse ausblenden</string>
+    <string name="pick_thanksgiving">Datum des Erntedankfests wählen</string>
+    <string name="national_holidays">Nationalfeiertage</string>
+    <string name="show_national_holidays">Länder auswählen</string>
+    <string name="misc_category">Verschiedenes</string>
+    <string name="business_days_title">Werktage</string>
+    <string name="business_days_summary">Reguläre Arbeitstage</string>
+    <string name="business_days_dialog_title">Werktage auswählen</string>
+    <string name="week_activity_hide_birthdays">Geburtstage und Jahrestage ausblenden</string>
+    <string name="recent_events_title">Kürzliche Ereignisse</string>
+    <string name="recent_events_summary">Anzahl Tage am Anfang der Liste</string>
+    <string name="hide_seasons">Jahreszeiten ausblenden</string>
+    <string name="hide_astrological_sign">Tierkreiszeichen ausblenden</string>
+    <string name="third_sunday_of_june">3. Sonntag im Juni</string>
+    <string name="first_sunday_of_september">1. Sonntag im September</string>
+    <string name="myday_activity_hide_appointments">Termine ausblenden</string>
+
+    <!-- Wochenanfang -->
+    <string name="wochenanfang">Wochenanfang</string>
+    <string name="samstag">Samstag</string>
+    <string name="sonntag">Sonntag</string>
+    <string name="montag">Montag</string>
+    <string name="standard">Standard</string>
+
+    <!-- WeekActivity -->
+    <string name="week_number">Wochennr.</string>
+    <string name="week_number_iso">Wochennummer (ISO)</string>
+    <string name="week_calculation_message">Sie können die Berechnung der Wochennummer in den Einstellungen ändern.</string>
+    <string name="go_to_settings">Zu den Einstellungen</string>
+
+    <!-- AboutAYear -->
+    <string name="about_a_year_label1">Freitag, der 13.</string>
+    <string name="about_a_year_weekday_distribution">Wochentagsverteilung</string>
+    <string name="daylight_savings">Sommerzeit</string>
+    <string name="seasons">Jahreszeiten</string>
+    <string name="no_daylight_savings">Keine Sommerzeit</string>
+
+    <!-- DateInfoActivity -->
+    <string name="label_day_of_year">Nr. des Tags:</string>
+    <string name="day_of_year" tools:ignore="PluralsCandidate">%1$d von %2$d (%3$d verbleibend)</string>
+    <string name="is_leap_year">Schaltjahr:</string>
+    <string name="astrological_sign">Tierkreiszeichen:</string>
+    <string name="look_up_in_wikipedia">In Wikipedia nachschlagen</string>
+
+    <!-- DaysBetweenDatesActivity -->
+    <string name="first_date">Startdatum</string>
+    <string name="second_date">Enddatum</string>
+    <plurals name="days_between_dates_weekends">
+        <item quantity="one">%1$d Wochenende</item>
+        <item quantity="other">%1$d Wochenenden</item>
+    </plurals>
+    <plurals name="days_between_dates_weeks">
+        <item quantity="one">ca. %1$d Woche</item>
+        <item quantity="other">ca. %1$d Wochen</item>
+    </plurals>
+    <plurals name="days_between_dates_month_turns">
+        <item quantity="one">%1$d Monatswechsel</item>
+        <item quantity="other">%1$d Monatswechsel</item>
+    </plurals>
+    <plurals name="days_between_dates_year_turns">
+        <item quantity="one">%1$d Jahreswechsel</item>
+        <item quantity="other">%1$d Jahreswechsel</item>
+    </plurals>
+    <string name="include_first_date">Ersten Tag einbeziehen</string>
+    <plurals name="days_between_dates_days">
+        <item quantity="one">%1$d Tag</item>
+        <item quantity="other">%1$d Tage</item>
+    </plurals>
+    <plurals name="days_between_dates_business_days">
+        <item quantity="one">%1$d Werktag</item>
+        <item quantity="other">%1$d Werktage</item>
+    </plurals>
+    <string name="less_than_a_week">weniger als eine Woche</string>
+    <string name="hint_today_start">Startdatum auf heute setzen</string>
+    <string name="hint_today_end">Enddatum auf heute setzen</string>
+    <string name="hint_start_date">Startdatum setzen</string>
+    <string name="hint_end_date">Enddatum setzen</string>
+
+    <!-- DateCalculatorActivity -->
+    <string name="days">Tage</string>
+    <string name="weeks">Wochen</string>
+    <string name="months">Monate</string>
+    <string name="years">Jahre</string>
+    <string name="clear">Löschen</string>
+    <string name="date_calculator_info">Bitte + oder - drücken</string>
+    <string name="reuse_result">Ergebnis als neues Startdatum</string>
+    <string name="count_business_days_only">Nur Werktage zählen</string>
+
+    <!-- AnnualEventsActivity -->
+    <plurals name="template_anniversary">
+        <item quantity="one">%1$d mal seit %5$d am %2$s, %4$d %3$s</item>
+        <item quantity="other">%1$d mal seit %5$d am %2$s, %4$d %3$s</item>
+    </plurals>
+    <string name="fathersday">Vatertag</string>
+    <string name="nationalfeiertag_se">Schwedischer Nationalfeiertag</string>
+    <string name="ostermontag">Ostermontag</string>
+    <string name="reformationstag">Reformationstag</string>
+    <string name="nikolaus">Nikolaus</string>
+    <string name="johanni">Johannistag</string>
+    <string name="siebenschlaefer">Siebenschläfertag</string>
+    <string name="mariae_lichtmess">Mari\u00E4 Lichtmess</string>
+    <string name="zweiter_weihnachtstag">Zweiter Weihnachtsfeiertag (Stephanitag)</string>
+    <string name="martini">Martinstag</string>
+    <string name="aschermittwoch">Aschermittwoch</string>
+    <string name="tag_der_erde">Tag der Erde</string>
+    <string name="karfreitag">Karfreitag</string>
+    <string name="erster_weihnachtstag">1. Weihnachtstag</string>
+    <string name="nationalfeiertag_no">Verfassungstag (Norwegen)</string>
+    <string name="weltfrauentag">Internationaler Frauentag</string>
+    <string name="birthday">Geburtstag von %1$s</string>
+    <string name="birthday_past">wurde am %2$s, den %4$d. %3$s %1$d (geboren %5$d)</string>
+    <string name="birthday_future">wird am %2$s, den %4$d. %3$s %1$d (geboren %5$d)</string>
+    <string name="anniversary">Jahrestag</string>
+    <string name="custom">Individuelles Ereignis</string>
+    <string name="other">Anderes Ereignis</string>
+    <string name="event">%1$s von %2$s</string>
+
+    <string name="erscheinung_des_herrn">Erscheinung des Herrn (Heilige Drei Könige)</string>
+    <string name="nationalfeiertag_sc">Schweizer Bundesfeiertag</string>
+    <string name="nationalfeiertag_fr">Nationalfeiertag (Frankreich)</string>
+    <string name="nationalfeiertag_at">Nationalfeiertag (Österreich)</string>
+    <string name="independence_day_usa">Unabhängigkeitstag (USA)</string>
+    <string name="tag_der_deutschen_einheit">Tag der Deutschen Einheit</string>
+    <string name="peter_und_paul">Peter und Paul</string>
+    <string name="maria_himmelfahrt">Mariä Himmelfahrt</string>
+    <string name="dst_begin">Beginn d. Sommerzeit</string>
+    <string name="dst_end">Ende d. Sommerzeit</string>
+    <string name="erster_april">1. April</string>
+    <string name="palmsonntag">Palmsonntag</string>
+    <string name="rosenmontag">Rosenmontag</string>
+    <string name="allerheiligen">Allerheiligen</string>
+    <string name="fronleichnam">Fronleichnam</string>
+    <string name="christi_himmelfahrt">Christi Himmelfahrt</string>
+    <string name="pfingsten">Pfingsten</string>
+    <string name="pfingstmontag">Pfingstmontag</string>
+    <string name="ostersonntag">Ostersonntag</string>
+    <string name="tag_der_arbeit">Tag der Arbeit</string>
+    <string name="valentinstag">Valentinstag</string>
+    <string name="muttertag">Muttertag</string>
+    <string name="halloween">Halloween</string>
+    <string name="silvester">Silvester</string>
+    <string name="heiliger_abend">Heiliger Abend</string>
+    <string name="neujahr">Neujahr</string>
+    <string name="new_event">Neues eigenes Ereignis</string>
+    <string name="annual_event_backup_restore">Sichern / Wiederherstellen</string>
+    <string name="mark_as_day_off">Als Ruhetag kennzeichnen</string>
+    <string name="remove_day_off_tag">Ruhetagsmarkierung entfernen</string>
+    <string name="mark_as_holiday">Als gesetzlichen Feiertag markieren</string>
+    <string name="remove_holiday_tag">Markierung als gesetzlicher Feiertag entfernen</string>
+    <string name="channel_events">Ereignisse</string>
+    <string name="more_options">Weitere Optionen</string>
+    <string name="navigate_up">Nach oben navigieren</string>
+    <string name="find_an_event">Finde ein Ereignis</string>
+
+    <!-- PickADateActivity -->
+    <string name="description">Beschreibung</string>
+    <string name="annually_repeating">jährlich wiederkehrend</string>
+    <string name="no_description">Keine Beschreibung</string>
+
+    <!-- About -->
+    <string name="about_language">Sprache:</string>
+    <string name="about_country">Land:</string>
+    <string name="about_timezone">Zeitzone:</string>
+    <string name="about_calendar_class">Kalender-Klasse:</string>
+    <string name="about_density">Pixeldichte:</string>
+    <string name="about_size_in_pixel">Anzeigegröße:</string>
+    <string name="about_android_version">Android Version:</string>
+
+    <!-- CalendarActivity -->
+    <plurals name="calendar_number_of_business_days">
+        <item quantity="one">%1$d Werktag</item>
+        <item quantity="other">%1$d Werktage</item>
+    </plurals>
+    <plurals name="calendar_number_days_off">
+        <item quantity="one">%1$d Ruhetag</item>
+        <item quantity="other">%1$d Ruhetage</item>
+    </plurals>
+    <string name="calendar_recently_clicked">Zuletzt angeklickt</string>
+
+    <!-- MyDayActivity -->
+    <string name="appointments">Termine</string>
+    <string name="from_to">%1$s bis %2$s%3$s</string>
+    <string name="minute">Minute</string>
+    <string name="minutes">Minuten</string>
+    <string name="hour">Stunde</string>
+    <string name="hours">Stunden</string>
+    <string name="day">Tag</string>
+    <string name="day_off">Ruhetag</string>
+    <string name="tasks">Aufgaben</string>
+    <string name="events">Ereignisse</string>
+    <string name="no_title">(kein Titel)</string>
+    <string name="new_appointment">Neuer Termin</string>
+    <string name="no_notes">keine Notizen</string>
+    <string name="str_permission_read_contacts">TKWeek möchte auf Ihre Kontaktdaten zugreifen, um Geburtstage und Jahrestage anzuzeigen. Sie können dies in den Einstellungen deaktivieren.</string>
+    <string name="no_permission">Keine Berechtigung</string>
+    <string name="str_permission_read_calendar">TKWeek möchte auf Ihre Kalenderdaten zugreifen, um Ereignisse und Termine anzuzeigen. Sie können dies in den Einstellungen deaktivieren.</string>
+    <string name="str_permission_read_calendar2">TKWeek möchte auf Ihre Kalenderdaten zugreifen, um ganztägige Android Kalender-Ereignisse anzuzeigen. Sie können dies in den Einstellungen deaktivieren.</string>
+    <string name="str_permission_post_notifications">TKWeek möchte einmal pro Tag Benachrichtigungen senden.</string>
+    <string name="add_note">Notiz hinzufügen</string>
+    <string name="edit_note">Notiz bearbeiten</string>
+    <string name="missed_calls">Verpasste Anrufe</string>
+    <string name="missing_permission_call_log">Um verpasste Anrufe anzuzeigen,
+benötigt TKWeek Zugriff auf die Anrufliste. Wenn Sie keine verpassten Anrufe sehen möchten,
+können Sie diese in den Einstellungen ausblenden.</string>
+    <string name="error_call_log">Fehler beim Zugriff auf die Anrufliste</string>
+    <string name="hide_missed_calls">Verpasste Anrufe ausblenden</string>
+
+    <!-- EventsListWidget -->
+    <string name="events_list_widget_name">Ereignisliste</string>
+    <string name="events_list_widget_no_events">Keine Ereignisse</string>
+    <string name="events_list_widget_text1l">Vollmond</string>
+    <string name="events_list_widget_text1r">vor 4 Tagen</string>
+    <string name="events_list_widget_text2l">Flag Day (\u221E)</string>
+    <string name="events_list_widget_text2r">Gestern</string>
+    <string name="events_list_widget_text3l">Bloomsday (\u221E)</string>
+    <string name="events_list_widget_text3r">Morgen</string>
+    <string name="events_list_widget_text4l">Abnehmender Mond</string>
+    <string name="events_list_widget_text4r">3 Tage</string>
+
+    <!-- WeekInfoWidget -->
+    <string name="week_info_widget_name">Wocheninfo</string>
+    <string name="week_info_widget_template">%1$s %2$d von %3$d</string>
+    <string name="text1">Wochennr. 24 von 52</string>
+    <string name="text2">09.06.2025 – 15.06.2025</string>
+    <string name="text3">Samstag, 14. Juni 2025</string>
+
+    <!-- DateWidget -->
+    <string name="date_widget_name">Heutiges Datum</string>
+    <string name="date_widget_text1">Juni</string>
+    <string name="date_widget_text3">So.</string>
+
+    <!-- DayOfYearWidget -->
+    <string name="day_of_year_widget_name">Tag des Jahres</string>
+
+    <string name="buss_und_bettag_de">Buß- und Bettag</string>
+    <string name="weltkindertag">Weltkindertag</string>
+    <string name="weiberfastnacht">Weiberfastnacht</string>
+    <string name="sg_national_day">Nationaltag (Singapur)</string>
+    <string name="set_alarm_description">Benachrichtigungseinstellungen</string>
+    <string name="show_moon_phases">Mondphasen anzeigen</string>
+    <string name="edit">Bearbeiten</string>
+    <string name="load_all_user_events">Alle eigenen Ereignisse laden</string>
+    <string name="leap_year">Schaltjahr</string>
+    <string name="previous_leap_year">Vorheriges Schaltjahr</string>
+    <string name="next_leap_year">Nächstes Schaltjahr</string>
+    <plurals name="number_of_events">
+        <item quantity="one">%1$d Ereignis</item>
+        <item quantity="other">%1$d Ereignisse</item>
+    </plurals>
+    <string name="delete">Löschen</string>
+    <string name="national_doughnut_day">Tag des Donuts</string>
+    <string name="thanksgiving">Erntedankfest</string>
+    <string name="augsburger_friedensfest">Augsburger Hohes Friedensfest</string>
+    <string name="labour_day_usa">Tag der Arbeit</string>
+    <string name="columbus_day">Kolumbus-Tag</string>
+    <string name="veterans_day_us">Tag der Veteranen</string>
+    <string name="groundhog_day_us">Murmeltiertag</string>
+
+    <string name="tolkien_reading_day">Tag der Tolkien-Lektüre</string>
+    <string name="hobbit_day">Hobbit-Tag</string>
+    <string name="world_seagrass_day">Welttag des Seegrases</string>
+    <string name="world_water_day">Weltwassertag</string>
+    <string name="world_health_day">Weltgesundheitstag</string>
+    <string name="world_book_day">Welttag des Buches und des Urheberrechts</string>
+    <string name="world_environment_day">Weltumwelttag</string>
+    <string name="world_oceans_day">Welttag der Ozeane</string>
+    <string name="nelson_mandela_day">Internationaler Nelson-Mandela-Tag</string>
+    <string name="international_day_of_peace">Internationaler Friedenstag</string>
+    <string name="world_teachers_day">Welttag der Lehrerin und des Lehrers</string>
+    <string name="world_food_day">Welternährungstag</string>
+    <string name="human_rights_day">Tag der Menschenrechte</string>
+    <string name="avoid_hinge">Scharnier meiden</string>
+    <string name="avoid_hinge_summary">Die beiden Spalten am Scharnier teilen</string>
+    <string name="open_source_licenses">Open-Source-Lizenzen</string>
+    <string name="license_note">Lizenziert unter der MIT-Lizenz.</string>
+    <string name="third_party_note">Nutzt Material Symbols-Icons (Apache-Lizenz 2.0).</string>
+    <string name="source_code">Quellcode und Mitwirkende</string>
+    <string name="something_went_wrong">Etwas ist schiefgelaufen</string>
+    <string name="hide_actions">Aktionen ausblenden</string>
+
+</resources>
