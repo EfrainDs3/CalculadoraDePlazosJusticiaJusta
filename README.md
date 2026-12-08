@@ -12,7 +12,7 @@ Desde la raíz, en PowerShell:
 .\gradlew.bat :app:assembleDebug :app:testDebugUnitTest --console=plain
 ```
 
-APK: `app/build/outputs/apk/debug/app-debug.apk`. Es una versión de prueba con firma debug.
+El APK de prueba se genera con firma debug en `app/build/outputs/apk/debug/Calculadora de Plazos Jus-Jus.apk`.
 
 Pruebas de interfaz con un emulador o teléfono conectado:
 
@@ -60,6 +60,7 @@ Editar **`config/brand.json`**:
 ```json
 {
   "brandName": "Nombre del cliente",
+  "appName": "Calculadora de Plazos Jus-Jus",
   "publicPageUrl": "https://dominio-del-cliente.pe/descargar/",
   "apkUrl": "https://dominio-del-cliente.pe/archivos/calculadora.apk"
 }
@@ -67,7 +68,7 @@ Editar **`config/brand.json`**:
 
 Las URL del ejemplo son ilustrativas. En la configuración entregada están vacías porque el dominio está pendiente. Así no se ofrece un enlace ni un QR falsos.
 
-`brandName` alimenta el nombre del lanzador, la pantalla y la página. `publicPageUrl` alimenta el enlace de difusión de la app y el QR. `apkUrl` alimenta el botón web. Tras cambiar el archivo hay que recompilar la app y regenerar la página; no se consulta configuración remota. No editar el `config.js` generado.
+`brandName` identifica al estudio en la pantalla y en la página. `appName` da nombre al icono de Android y al archivo APK. `publicPageUrl` alimenta el enlace de difusión de la app y el QR. `apkUrl` alimenta el botón web. Tras cambiar el archivo hay que recompilar la app y regenerar la página; no se consulta configuración remota. No editar el `config.js` generado.
 
 La identidad de Justicia Justa está incorporada: logo completo en la cabecera, símbolo en el icono adaptativo y el arranque, turquesa original `#00B4B1`, botones `#007D80` (contraste 4.95:1 con texto blanco), gris grafito y superficies claras. La página usa la misma identidad. El PNG entregado por el cliente se conserva íntegro en `branding/justicia-justa-logo.png`; Android y CSS omiten su margen transparente al mostrarlo. Los vectores del icono se regeneran con `scripts/prepare_brand_vectors.py` usando las dependencias de QA.
 

@@ -25,6 +25,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
@@ -64,15 +65,19 @@ fun ProcessCalculatorScreen(brandName: String, publicPageUrl: String) {
     Box(Modifier.fillMaxSize().safeDrawingPadding().imePadding(), contentAlignment = Alignment.TopCenter) {
         Column(Modifier.widthIn(max = 680.dp).fillMaxWidth().verticalScroll(scroll)
             .padding(horizontal = 20.dp, vertical = 22.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
-            CompanyLogo(brandName, Modifier.fillMaxWidth(.9f).widthIn(max = 340.dp)
+            CompanyLogo(brandName, Modifier.align(Alignment.CenterHorizontally).widthIn(max = 340.dp).fillMaxWidth(.9f)
                 .padding(vertical = 8.dp).testTag("company_logo"))
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             Text("HERRAMIENTA JURÍDICA · PERÚ", color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.labelMedium, letterSpacing = 1.6.sp)
             Text("Calculadora de plazos procesales", fontFamily = FontFamily.Serif,
+                modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center,
                 fontSize = 30.sp, lineHeight = 34.sp, fontWeight = FontWeight.Medium)
-            Text("Elige la etapa y el supuesto de tu expediente.", color = MaterialTheme.colorScheme.onSurfaceVariant)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Elige la etapa y el supuesto de tu expediente.", color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+            FlowRow(modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
                 ProcessStage.entries.forEach { value ->
                     FilterChip(selected = stage == value, onClick = {
                         stageName = value.name

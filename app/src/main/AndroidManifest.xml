@@ -10,7 +10,7 @@
         android:fullBackupOnly="true"
         android:icon="@drawable/justicia_launcher_legacy"
         android:roundIcon="@drawable/justicia_launcher_legacy"
-        android:label="@string/calculator_brand"
+        android:label="@string/calculator_app_name"
         android:resizeableActivity="true"
         android:theme="@style/AppTheme"
         tools:targetApi="tiramisu">

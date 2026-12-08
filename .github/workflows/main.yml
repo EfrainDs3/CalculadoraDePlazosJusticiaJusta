@@ -29,6 +29,7 @@ jobs:
       contents: read
     outputs:
       version_name: ${{ steps.version_info.outputs.version_name }}
+      apk_filename: ${{ steps.collect.outputs.apk_filename }}
       signing_build_tools: ${{ steps.bt.outputs.version }}
       artifact_id: ${{ steps.upload.outputs.artifact-id }}
     steps:
@@ -104,16 +105,21 @@ jobs:
           echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
 
       - name: Collect aligned APK and release notes
+        id: collect
         env:
           VERSION_CODE: ${{ steps.version_info.outputs.version_code }}
           SIGNING_BUILD_TOOLS: ${{ steps.bt.outputs.version }}
           OUT: ${{ runner.temp }}/out
         run: |
           mkdir -p "$OUT"
+          APK_DIR="app/build/outputs/apk/release"
+          APK_FILENAME=$(jq -er '.elements | select(length == 1) | .[0].outputFile' "$APK_DIR/output-metadata.json")
+          [[ "$APK_FILENAME" =~ ^[[:alnum:]][[:alnum:]\ -]*\.apk$ ]]
+          echo "apk_filename=$APK_FILENAME" >> "$GITHUB_OUTPUT"
           # Aligned here, not in the publish job, so the native zipalign never
           # processes build output in a job that has secrets.
           "$ANDROID_HOME/build-tools/$SIGNING_BUILD_TOOLS/zipalign" -v -p 4 \
-            app/build/outputs/apk/release/app-release-unsigned.apk \
+            "$APK_DIR/$APK_FILENAME" \
             "$OUT/app-release-aligned.apk"
           CHANGELOG_FILE="fastlane/metadata/android/en-US/changelogs/${VERSION_CODE}.txt"
           # No silent fallback: a missing changelog must stop the release, not ship a generic body.
@@ -170,6 +176,7 @@ jobs:
           KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           ALIAS: ${{ secrets.ALIAS }}
+          APK_FILENAME: ${{ needs.build.outputs.apk_filename }}
           SIGNING_BUILD_TOOLS: ${{ needs.build.outputs.signing_build_tools }}
         run: |
           # Decode the Keystore
@@ -184,7 +191,8 @@ jobs:
           fi
 
           ALIGNED_APK="$RUNNER_TEMP/in/app-release-aligned.apk"
-          SIGNED_APK="$RUNNER_TEMP/app-release.apk"
+          [[ "$APK_FILENAME" =~ ^[[:alnum:]][[:alnum:]\ -]*\.apk$ ]]
+          SIGNED_APK="$RUNNER_TEMP/$APK_FILENAME"
 
           # Sign the APK
           # v2 and v3 signing is enabled by default in newer apksigner versions, but explicit flags ensure it.

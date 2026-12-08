@@ -17,7 +17,11 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 
 def main():
-    apk = ROOT / "app/build/outputs/apk/debug/app-debug.apk"
+    apk_dir = ROOT / "app/build/outputs/apk/debug"
+    metadata = apk_dir / "output-metadata.json"
+    if not metadata.exists():
+        raise RuntimeError("Compila primero :app:assembleDebug para probar una descarga real.")
+    apk = apk_dir / json.loads(metadata.read_text(encoding="utf-8"))["elements"][0]["outputFile"]
     if not apk.exists():
         raise RuntimeError("Compila primero :app:assembleDebug para probar una descarga real.")
     screenshots = ROOT / ".qa/web"
@@ -31,7 +35,7 @@ def main():
         try:
             build(ROOT / "config/brand.json", root / "pending")
             configured = root / "brand.json"
-            configured.write_text(json.dumps(dict(brandName="Justicia Justa · prueba",
+            configured.write_text(json.dumps(dict(brandName="Justicia Justa · prueba", appName=apk.stem,
                 publicPageUrl=base + "/ready/", apkUrl=base + "/ready/calculadora.apk")), encoding="utf-8")
             build(configured, root / "ready", preview=True)
             shutil.copyfile(apk, root / "ready/calculadora.apk")
@@ -61,6 +65,7 @@ def main():
                 with page.expect_download() as event:
                     page.locator("#download").click()
                 downloaded = root / "downloaded.apk"
+                assert event.value.suggested_filename == apk.name
                 event.value.save_as(downloaded)
                 assert hashlib.sha256(downloaded.read_bytes()).digest() == hashlib.sha256(apk.read_bytes()).digest()
                 assert not errors, errors

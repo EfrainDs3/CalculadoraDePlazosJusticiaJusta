@@ -7,6 +7,7 @@ document.title = `Calculadora de plazos procesales · ${config.brandName}`;
 const download = document.getElementById("download");
 if (config.apkUrl) {
   download.href = config.apkUrl;
+  if (config.appName) download.download = `${config.appName}.apk`;
   download.setAttribute("aria-disabled", "false");
   document.getElementById("download-status").textContent = "Descarga gratuita y directa.";
 }

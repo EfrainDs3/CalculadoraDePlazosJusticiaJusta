@@ -12,6 +12,15 @@ plugins {
     alias(libs.plugins.aboutLibraries.android)
 }
 
+val brandConfig = JsonSlurper().parseText(
+    providers.fileContents(rootProject.layout.projectDirectory.file("config/brand.json")).asText.get()
+) as Map<*, *>
+val calculatorAppName = (brandConfig["appName"] as String).also {
+    require(it.matches(Regex("""[\p{L}\p{N}][\p{L}\p{N} -]*"""))) {
+        "appName debe empezar con una letra o número y puede contener espacios y guiones."
+    }
+}
+
 android {
     compileSdk = libs.versions.compileSdk.get().toInt()
 
@@ -28,12 +37,7 @@ android {
         versionCode = 24401
         versionName = "2.4.4"
         testInstrumentationRunner = "com.thomaskuenneth.tkweek.HiltTestRunner"
-        val brandConfig = JsonSlurper().parseText(providers.fileContents(rootProject.layout.projectDirectory.file("config/brand.json")).asText.get()) as Map<*, *>
-        val brandName = (brandConfig["brandName"] as String).also {
-            require(it.isNotBlank()) { "config/brand.json: brandName no debe estar vacío" }
-        }.replace("\\", "\\\\").replace("\"", "\\\"").replace("'", "\\'")
-            .replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-        resValue("string", "calculator_brand", "\"$brandName\"")
+        resValue("string", "calculator_app_name", calculatorAppName)
     }
 
     sourceSets.getByName("main").assets.srcDir(rootProject.file("config"))
@@ -106,6 +110,10 @@ android {
         includeInApk = false
         includeInBundle = false
     }
+}
+
+androidComponents.onVariants { variant ->
+    variant.outputs.forEach { it.outputFileName.set("$calculatorAppName.apk") }
 }
 
 // F-Droid: Reproducible Builds
