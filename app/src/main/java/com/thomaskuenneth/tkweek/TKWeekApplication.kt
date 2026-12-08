@@ -24,7 +24,6 @@ package com.thomaskuenneth.tkweek
 
 import androidx.core.content.edit
 import androidx.preference.PreferenceManager
-import com.google.android.material.color.DynamicColors
 import dagger.hilt.android.HiltAndroidApp
 
 @HiltAndroidApp
@@ -32,7 +31,6 @@ class TKWeekApplication : TKWeekBaseApplication() {
 
     override fun onCreate() {
         super.onCreate()
-        DynamicColors.applyToActivitiesIfAvailable(this)
         // The procedural calculator has no background alarms or personal-data access.
         // Clean up some settings from older versions
         val prefs =

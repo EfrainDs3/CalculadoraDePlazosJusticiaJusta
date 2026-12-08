@@ -6,6 +6,9 @@ import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import com.thomaskuenneth.tkweek.procesal.ProcesalCalculatorActivity
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -15,14 +18,37 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class ProcesalCalculatorTest {
     @get:Rule val compose = createEmptyComposeRule()
+    private lateinit var activeScenario: ActivityScenario<ProcesalCalculatorActivity>
 
-    private fun launch() = ActivityScenario.launch(ProcesalCalculatorActivity::class.java)
+    private fun launch() = ActivityScenario.launch(ProcesalCalculatorActivity::class.java).also {
+        activeScenario = it
+    }
 
     private fun date(value: String = "10/03/2026") {
         compose.onNodeWithTag("reference").performScrollTo().performTextReplacement(value)
+        settleKeyboard()
+    }
+
+    private fun settleKeyboard() {
+        // Finish the IME resize before tapping. Insets also work when the IME is already closed
+        // after activity recreation, where Espresso's legacy result receiver can time out.
+        activeScenario.onActivity {
+            it.currentFocus?.clearFocus()
+            WindowInsetsControllerCompat(it.window, it.window.decorView).hide(WindowInsetsCompat.Type.ime())
+        }
+        compose.waitUntil(5_000) {
+            var visible = false
+            activeScenario.onActivity {
+                visible = ViewCompat.getRootWindowInsets(it.window.decorView)
+                    ?.isVisible(WindowInsetsCompat.Type.ime()) == true
+            }
+            !visible
+        }
+        compose.waitForIdle()
     }
 
     private fun calculate() {
+        settleKeyboard()
         compose.onNodeWithTag("calculate").performScrollTo().performClick()
     }
 

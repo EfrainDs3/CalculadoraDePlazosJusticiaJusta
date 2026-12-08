@@ -46,6 +46,8 @@ Las URL del ejemplo son ilustrativas. En la configuración entregada están vac�
 
 `brandName` alimenta el nombre del lanzador, la pantalla y la página. `publicPageUrl` alimenta el enlace de difusión de la app y el QR. `apkUrl` alimenta el botón web. Tras cambiar el archivo hay que recompilar la app y regenerar la página; no se consulta configuración remota. No editar el `config.js` generado.
 
+La identidad de Justicia Justa está incorporada: logo completo en la cabecera, símbolo en el icono adaptativo y el arranque, turquesa original `#00B4B1`, botones `#007D80` (contraste 4.95:1 con texto blanco), gris grafito y superficies claras. La página usa la misma identidad. El PNG entregado por el cliente se conserva íntegro en `branding/justicia-justa-logo.png`; Android y CSS omiten su margen transparente al mostrarlo. Los vectores del icono se regeneran con `scripts/prepare_brand_vectors.py` usando las dependencias de QA.
+
 ## Generar página y QR
 
 ```powershell
@@ -81,7 +83,7 @@ Compartir `publicPageUrl` desde Instagram, TikTok o mensajes.
 
 ## Pendiente para publicar con la marca del cliente
 
-1. Confirmar nombre, icono, identidad visual y dominio. Completar `config/brand.json`.
+1. Confirmar el nombre de publicación y el dominio. El logo y la identidad visual de Justicia Justa ya están integrados. Completar las URL en `config/brand.json`.
 2. Definir `applicationId`, versión y clave de firma de producción. La prueba conserva el identificador de TKWeek con sufijo `.debug`. Mantener la clave privada fuera de Git.
 3. Compilar y firmar release, alojar el APK y la página, regenerar el QR y probar la descarga y una impresión desde un teléfono.
 4. Revisar el criterio jurídico con el responsable de la publicación y actualizar la verificación cuando cambie la norma.

@@ -8,7 +8,8 @@
         android:allowBackup="true"
         android:enableOnBackInvokedCallback="true"
         android:fullBackupOnly="true"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/justicia_launcher_legacy"
+        android:roundIcon="@drawable/justicia_launcher_legacy"
         android:label="@string/calculator_brand"
         android:resizeableActivity="true"
         android:theme="@style/AppTheme"
@@ -18,7 +19,7 @@
             android:name=".procesal.ProcesalCalculatorActivity"
             android:exported="true"
             android:launchMode="singleTop"
-            android:theme="@style/Theme.Material3.DayNight.NoActionBar"
+            android:theme="@style/CalculatorTheme"
             android:windowSoftInputMode="adjustResize|stateHidden">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

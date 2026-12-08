@@ -33,6 +33,7 @@ def build(config_path, output, preview=False):
     for name in ("index.html", "styles.css", "page.js"):
         shutil.copyfile(ROOT / "web/download" / name, output / name)
     shutil.copyfile(ROOT / "LICENSE", output / "LICENSE.txt")
+    shutil.copyfile(ROOT / "branding/justicia-justa-logo.png", output / "logo.png")
     # Escaping '<' also makes this safe if embedded in a script tag by the host CMS.
     payload = json.dumps(config, ensure_ascii=True).replace("<", "\\u003c")
     (output / "config.js").write_text("window.DOWNLOAD_CONFIG = " + payload + ";\n", encoding="utf-8")

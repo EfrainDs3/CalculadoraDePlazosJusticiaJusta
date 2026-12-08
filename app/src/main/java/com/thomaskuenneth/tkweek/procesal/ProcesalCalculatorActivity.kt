@@ -6,15 +6,21 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.DateRange
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -45,15 +51,13 @@ class ProcesalCalculatorActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.light(android.graphics.Color.TRANSPARENT, 0xFF203137.toInt())
+        )
         val brand = JSONObject(assets.open("brand.json").bufferedReader().use { it.readText() })
         setContent {
-            MaterialTheme(colorScheme = lightColorScheme(
-                primary = Color(0xFF164A40), onPrimary = Color.White,
-                secondary = Color(0xFF806120), background = Color(0xFFF5F7F6),
-                surface = Color.White, onSurface = Color(0xFF172E29),
-                surfaceVariant = Color(0xFFE8EEEB), outline = Color(0xFF697C75)
-            )) {
+            MaterialTheme(colorScheme = BrandIdentity.scheme) {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     CalculatorScreen(brand.optString("brandName"), brand.optString("publicPageUrl"))
                 }
@@ -75,25 +79,32 @@ fun CalculatorScreen(brandName: String, publicPageUrl: String) {
     val result = if (calculated) DeadlineCalculator.calculate(date, type, granted, extension) else null
     val scroll = rememberScrollState()
 
-    Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding().verticalScroll(scroll)
-        .padding(horizontal = 20.dp, vertical = 24.dp).widthIn(max = 680.dp),
+    Box(Modifier.fillMaxSize().safeDrawingPadding().imePadding(), contentAlignment = Alignment.TopCenter) {
+    Column(Modifier.widthIn(max = 680.dp).fillMaxWidth().verticalScroll(scroll)
+        .padding(horizontal = 20.dp, vertical = 22.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)) {
-        Text(brandName.uppercase(Locale.forLanguageTag("es-PE")), color = MaterialTheme.colorScheme.primary,
-            style = MaterialTheme.typography.labelLarge, letterSpacing = 2.sp)
+        CompanyLogo(brandName, Modifier.fillMaxWidth(.9f).widthIn(max = 340.dp)
+            .padding(vertical = 8.dp).testTag("company_logo"))
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        Text("HERRAMIENTA JURÍDICA · PERÚ", color = MaterialTheme.colorScheme.primary,
+            style = MaterialTheme.typography.labelMedium, letterSpacing = 1.6.sp)
         Text("Calculadora de plazos procesales", fontFamily = FontFamily.Serif,
-            fontSize = 30.sp, lineHeight = 34.sp, fontWeight = FontWeight.Bold)
-        Text("Investigación preparatoria penal · Perú", style = MaterialTheme.typography.bodyLarge)
+            fontSize = 30.sp, lineHeight = 34.sp, fontWeight = FontWeight.Medium)
+        Text("Investigación preparatoria penal", style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
 
-        Card(colors = CardDefaults.cardColors(containerColor = Color.White)) {
+        Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(18.dp),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
             Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text("Fecha de referencia", style = MaterialTheme.typography.titleMedium)
                 OutlinedTextField(value = date, onValueChange = {
                     date = it; calculated = false; error = null
                 }, label = { Text("Fecha (dd/mm/aaaa)") }, singleLine = true,
+                    shape = RoundedCornerShape(10.dp),
                     modifier = Modifier.fillMaxWidth().testTag("reference"),
                     isError = error != null && error!!.contains("fecha", ignoreCase = true),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text))
-                TextButton(onClick = {
+                OutlinedButton(onClick = {
                     val current = runCatching { DeadlineCalculator.parse(date) }.getOrElse { DeadlineCalculator.today() }
                     DatePickerDialog(context, { _, year, month, day ->
                         date = String.format(Locale.ROOT, "%02d/%02d/%04d", day, month + 1, year)
@@ -103,19 +114,40 @@ fun CalculatorScreen(brandName: String, publicPageUrl: String) {
                             datePicker.minDate = DeadlineCalculator.parse("01/01/1900").timeInMillis
                             datePicker.maxDate = DeadlineCalculator.parse("31/12/2099").timeInMillis
                         }.show()
-                }, modifier = Modifier.testTag("calendar")) { Text("Elegir en calendario") }
+                }, modifier = Modifier.testTag("calendar"), shape = RoundedCornerShape(10.dp)) {
+                    Icon(Icons.Outlined.DateRange, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text("Elegir en calendario")
+                }
                 Text("Usa la fecha que corresponda según la disposición y su notificación. No es la fecha del delito.",
                     style = MaterialTheme.typography.bodyMedium)
                 HorizontalDivider()
                 Text("Tipo de investigación", style = MaterialTheme.typography.titleMedium)
                 InvestigationType.entries.forEachIndexed { index, item ->
+                    Surface(shape = RoundedCornerShape(12.dp),
+                        color = if (selected == index) BrandIdentity.PaleTurquoise else Color.White,
+                        border = BorderStroke(1.dp, if (selected == index) MaterialTheme.colorScheme.primary
+                            else MaterialTheme.colorScheme.outlineVariant)) {
                     Row(Modifier.fillMaxWidth().testTag("type_$index").selectable(
                         selected = selected == index, role = Role.RadioButton,
                         onClick = { selected = index; granted = false; calculated = false; error = null }
-                    ).padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    ).padding(horizontal = 8.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                         RadioButton(selected = selected == index, onClick = null)
                         Spacer(Modifier.width(8.dp))
-                        Text(item.title, style = MaterialTheme.typography.bodyLarge)
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                            Text(when (item) {
+                                InvestigationType.ORDINARY -> "Ordinaria"
+                                InvestigationType.COMPLEX -> "Compleja"
+                                InvestigationType.EXTENSION -> "Prórroga ordinaria"
+                            }, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+                            Text(when (item) {
+                                InvestigationType.ORDINARY -> "120 días naturales"
+                                InvestigationType.COMPLEX -> "8 meses calendario"
+                                InvestigationType.EXTENSION -> "De 1 a 60 días · requiere concesión"
+                            }, style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
                     }
                 }
                 if (type == InvestigationType.EXTENSION) {
@@ -143,16 +175,18 @@ fun CalculatorScreen(brandName: String, publicPageUrl: String) {
                     } catch (invalid: IllegalArgumentException) {
                         calculated = false; error = invalid.message
                     }
-                }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("calculate")) {
-                    Text("Calcular vencimiento", fontSize = 16.sp)
+                }, modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp).testTag("calculate"),
+                    shape = RoundedCornerShape(12.dp)) {
+                    Text("Calcular vencimiento", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
 
         if (result != null) {
             Text("Cuadro de plazos procesales", fontFamily = FontFamily.Serif,
-                fontSize = 24.sp, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("result"))
-            Card(colors = CardDefaults.cardColors(containerColor = Color.White)) {
+                fontSize = 24.sp, fontWeight = FontWeight.Medium, modifier = Modifier.testTag("result"))
+            Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(18.dp),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
                 Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     ResultRow("Tipo de investigación", result.type.title)
                     ResultRow("Fecha de referencia", DeadlineCalculator.format(result.reference))
@@ -198,13 +232,16 @@ fun CalculatorScreen(brandName: String, publicPageUrl: String) {
             Text("Licencias · TKWeek (MIT)")
         }
     }
+    }
 }
 
 @Composable
 private fun ResultRow(label: String, value: String, tag: String = "") {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(Modifier.fillMaxWidth().then(if (tag.isNotEmpty()) Modifier
+        .background(BrandIdentity.PaleTurquoise, RoundedCornerShape(12.dp)).padding(14.dp) else Modifier),
+        verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-        Text(value, style = MaterialTheme.typography.bodyLarge,
+        Text(value, style = if (tag.isNotEmpty()) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.bodyLarge,
             fontWeight = if (tag.isNotEmpty()) FontWeight.Bold else FontWeight.Normal,
             modifier = Modifier.testTag(tag))
     }
