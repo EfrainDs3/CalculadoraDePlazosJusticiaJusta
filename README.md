@@ -24,11 +24,34 @@ Código nuevo: `app/src/main/java/com/thomaskuenneth/tkweek/procesal/`. Reutiliz
 
 ## Criterio y alcance
 
-Verificado el 07/12/2026: [CPP oficial actualizado al 08/11/2026](https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=70003), art. 342 (página 36 del PDF) y art. 143 (página 15). Cómputo mensual: [Código Civil oficial](https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=60), arts. 183.2 y 184.
+La calculadora incorpora diez opciones del cuadro de investigación, control y decisión fiscal. Las reglas se contrastaron con el [CPP oficial actualizado al 08/11/2026](https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=70003), arts. 143, 334.2, 342, 343.3 y 344.1. Para el cómputo mensual se conserva el [Código Civil oficial](https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=60), arts. 183.2 y 184. El cómputo natural de las diligencias preliminares se apoya también en el [fundamento 5.11 de la resolución judicial 244-2017-2](https://scc.pj.gob.pe/wps/wcm/connect/00b71d00436e62e69537df41c29755ea/Control%2Bde%2BPlazo%2BDiligencias%2BPreliminares%2B244-2017-2.pdf?CACHEID=00b71d00436e62e69537df41c29755ea&MOD=AJPERES), que cita la Casación 66-2010, Puno.
 
-Se calculan fechas calendario desde la referencia que elige el usuario. El aplicativo no determina cuándo surte efecto una notificación ni contiene un calendario judicial. El cuadro deja pendientes los ajustes por días inhábiles y suspensiones; deben verificarse con el expediente y las resoluciones correspondientes. No se traslada automáticamente un domingo al lunes.
+| Opción | Plazo y condición | Base legal |
+| --- | --- | --- |
+| Preparatoria ordinaria | 120 días naturales | Art. 342.1 |
+| Prórroga ordinaria | Una prórroga fiscal concedida, de 1 a 60 días naturales, sobre el vencimiento original | Art. 342.1 |
+| Preparatoria compleja | 8 meses calendario | Art. 342.2 |
+| Prórroga compleja | Prórroga judicial concedida, de 1 a 8 meses, sobre el vencimiento original | Art. 342.2 |
+| Preliminares simples | 60 días naturales por defecto; permite un plazo fiscal total distinto en días o meses | Art. 334.2 |
+| Preliminares complejas | Exige ingresar el plazo fiscal total fijado, en días o meses; no asigna un plazo predeterminado | Art. 334.2 |
+| Control de preliminares | 5 días hábiles para acudir al juez tras el rechazo de la solicitud de término o el plazo fiscal cuestionado | Art. 334.2 |
+| Pronunciamiento tras orden judicial de conclusión | 10 días hábiles | Art. 343.3 |
+| Decisión fiscal tras conclusión ordinaria | 15 días hábiles | Art. 344.1 |
+| Decisión fiscal tras conclusión compleja | 30 días hábiles | Art. 344.1 |
 
-No incluye diligencias preliminares, crimen organizado, prisión preventiva ni prórroga compleja. Marcar la confirmación de prórroga es una declaración del usuario; la app no concede prórrogas.
+El usuario elige la referencia que corresponda al expediente. Para preliminares debe identificar la fecha de conocimiento fiscal pertinente; para los plazos de control y decisión debe identificar el acto y la fecha jurídicamente eficaz que los inicia. La app no determina cuándo surte efecto una notificación, incluidas las electrónicas. Los plazos de 10, 15 y 30 días no se activan automáticamente al vencer la investigación: requieren la orden judicial o la conclusión fiscal correspondiente. El control de cinco días del art. 334.2 requiere una solicitud previa al fiscal; es distinto del cuestionamiento del archivo del art. 334.5.
+
+Los días naturales excluyen la referencia y comienzan el día calendario siguiente. Los meses se cuentan de fecha a fecha y se usa el último día del mes cuando falta el equivalente. Cada prórroga se suma al vencimiento original y ambos vencimientos permanecen visibles. Los máximos de 180 días o de 16 meses dependen de que se haya concedido íntegramente la prórroga; no son automáticos. Marcar que fue concedida es una declaración del usuario, y la app no concede ni verifica prórrogas.
+
+En preliminares, un plazo fiscal distinto significa el **plazo total desde la referencia**: no se añade automáticamente a los 60 días. La duración ingresada debe provenir de la disposición fiscal; la aplicación no decide si es razonable.
+
+### Días hábiles, feriados y suspensiones
+
+Los plazos hábiles comienzan el siguiente día hábil. Se excluyen sábados, domingos y las fechas adicionales indicadas por el usuario. Para ello se ingresan los feriados y días de suspensión aplicables en formato `dd/mm/aaaa`, separados por comas o saltos de línea; una suspensión de varios días requiere indicar cada fecha.
+
+No se incorpora automáticamente un calendario judicial ni resoluciones de una sede. El resultado hábil se presenta como provisional mientras el usuario no confirme que revisó el calendario del período. Esa confirmación expresa la revisión del usuario; no constituye una validación oficial. La lista de inhábiles se aplica a los plazos hábiles, sin modificar automáticamente los vencimientos naturales o mensuales por caer en domingo u otro día inhábil. Cualquier ajuste procesal de estos últimos debe contrastarse con el expediente.
+
+El alcance excluye diligencias preliminares con detención, crimen organizado y prisión preventiva.
 
 ## Un solo archivo de marca y enlaces
 
@@ -111,3 +134,11 @@ Compilación debug correcta. Pasaron 106 pruebas unitarias (12 nuevas del motor)
 También se comprobó el selector de fecha en español, el rechazo de fechas imposibles, la limpieza de resultados al editar y la conservación del resultado al recrear la actividad.
 
 La carpeta local ignorada `delivery/` contiene una copia del APK de prueba, la página preparada y su ZIP, capturas e informe JSON. El QR público queda pendiente de la URL real; se probó su generación y lectura con direcciones de prueba.
+
+### Ampliación del cuadro del cliente (08/12/2026)
+
+Las diez reglas del cuadro están implementadas en `ProcessRules.kt`, con formularios por etapa en `ProcessCalculatorScreen.kt`. La declaración de complejidad corresponde al fiscal; la pantalla muestra los criterios del cuadro como información y no clasifica automáticamente un expediente.
+
+Comprobación de esta ampliación: **144 pruebas unitarias aprobadas**, incluidas 34 del nuevo motor y cuatro basadas en el documento del cliente; **9 pruebas de interfaz aprobadas en Android 16 / API 36**. Cubren prórroga compleja, plazo fiscal variable, calendario provisional/confirmado, inhábiles declarados, cambio de etapa tras un error y recreación de pantalla. La automatización espera el cierre del teclado antes de pulsar controles que cambian de posición.
+
+La página actualizada pasó revisión en Edge a 390, 768 y 1440 píxeles con las diez opciones, logo cargado y sin desbordes ni errores JavaScript. El APK de `delivery/` incorpora la ampliación y conserva la firma debug.

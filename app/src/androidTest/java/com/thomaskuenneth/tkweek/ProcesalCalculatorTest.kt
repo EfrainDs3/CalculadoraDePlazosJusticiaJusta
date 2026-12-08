@@ -122,4 +122,74 @@ class ProcesalCalculatorTest {
             compose.onNodeWithTag("error").performScrollTo().assertTextContains("fecha válida", substring = true)
         }
     }
+
+    @Test fun complexJudicialExtensionPreservesBothDeadlines() {
+        launch().use {
+            date()
+            compose.onNodeWithTag("type_3").performScrollTo().performClick()
+            compose.onNodeWithTag("extension").assertIsNotEnabled()
+            compose.onNodeWithTag("granted").performScrollTo().performClick()
+            compose.onNodeWithTag("extension").performScrollTo().performTextReplacement("8")
+            calculate()
+            compose.onNodeWithTag("original_due").performScrollTo().assertTextEquals("10/11/2026")
+            compose.onNodeWithTag("extended_due").performScrollTo().assertTextEquals("10/07/2027")
+        }
+    }
+
+    @Test fun preliminaryFixedAndFiscalTermsUseTheirOwnStage() {
+        launch().use { scenario ->
+            date()
+            compose.onNodeWithTag("stage_PRELIMINARY").performScrollTo().performClick()
+            calculate()
+            compose.onNodeWithTag("original_due").performScrollTo().assertTextEquals("09/05/2026")
+            compose.onNodeWithTag("custom_enabled").performScrollTo().performClick()
+            compose.onNodeWithTag("custom_term").performScrollTo().performTextReplacement("45")
+            calculate()
+            compose.onNodeWithTag("original_due").performScrollTo().assertTextEquals("24/04/2026")
+            compose.onNodeWithTag("type_1").performScrollTo().performClick()
+            calculate()
+            compose.onNodeWithTag("error").assertExists()
+            compose.onNodeWithTag("result").assertDoesNotExist()
+            compose.onNodeWithTag("custom_term").performScrollTo().performTextReplacement("1")
+            settleKeyboard()
+            compose.onNodeWithTag("unit_MONTHS").performScrollTo().performClick()
+            calculate()
+            compose.onNodeWithTag("original_due").performScrollTo().assertTextEquals("10/04/2026")
+            scenario.recreate()
+            compose.onNodeWithTag("original_due").performScrollTo().assertTextEquals("10/04/2026")
+        }
+    }
+
+    @Test fun controlDistinguishesProvisionalAndConfirmedCalendar() {
+        launch().use {
+            date()
+            compose.onNodeWithTag("stage_CONTROL").performScrollTo().performClick()
+            compose.onNodeWithTag("type_1").performScrollTo().performClick()
+            calculate()
+            compose.onNodeWithTag("original_due").performScrollTo().assertTextEquals("24/03/2026")
+            compose.onNodeWithTag("calendar_status").assertTextContains("PROVISIONAL", substring = true)
+            // Simulated suspension for this test, not an assertion of an official holiday.
+            compose.onNodeWithTag("non_working_dates").performScrollTo().performTextReplacement("19/03/2026")
+            settleKeyboard()
+            compose.onNodeWithTag("calendar_confirmed").performScrollTo().performClick()
+            calculate()
+            compose.onNodeWithTag("original_due").performScrollTo().assertTextEquals("25/03/2026")
+            compose.onNodeWithTag("calendar_status").assertTextContains("confirmado", substring = true)
+        }
+    }
+
+    @Test fun invalidControlCalendarDoesNotBlockAChangeToNaturalDays() {
+        launch().use {
+            date()
+            compose.onNodeWithTag("stage_CONTROL").performScrollTo().performClick()
+            compose.onNodeWithTag("non_working_dates").performScrollTo().performTextReplacement("31/02/2026")
+            calculate()
+            compose.onNodeWithTag("error").assertExists()
+            compose.onNodeWithTag("result").assertDoesNotExist()
+            compose.onNodeWithTag("stage_PREPARATORY").performScrollTo().performClick()
+            calculate()
+            compose.onNodeWithTag("original_due").performScrollTo().assertTextEquals("08/07/2026")
+            compose.onNodeWithTag("calendar_status").assertDoesNotExist()
+        }
+    }
 }

@@ -73,21 +73,20 @@ object DeadlineCalculator {
         extensionGranted: Boolean = false,
         extensionText: String = ""
     ): DeadlineResult {
-        val reference = parse(referenceText)
-        val days = if (type == InvestigationType.EXTENSION && extensionGranted) {
-            val value = extensionText.toIntOrNull()
-            require(value != null && value in 1..60) { "La prórroga debe ser de 1 a 60 días naturales." }
-            value
-        } else null
-        val due = if (type == InvestigationType.COMPLEX) {
-            add(reference, Calendar.MONTH, 8)
-        } else add(reference, Calendar.DAY_OF_MONTH, 120)
+        val rule = when (type) {
+            InvestigationType.ORDINARY -> ProcessRule.ORDINARY
+            InvestigationType.COMPLEX -> ProcessRule.COMPLEX
+            InvestigationType.EXTENSION -> ProcessRule.ORDINARY_EXTENSION
+        }
+        val result = ProcessCalculator.calculate(ProcessRequest(referenceText, rule,
+            extensionGranted = extensionGranted, extensionText = extensionText))
+        val days = if (result.extendedDue != null) extensionText.trim().toInt() else null
         return DeadlineResult(
             type = if (type == InvestigationType.EXTENSION && days == null) InvestigationType.ORDINARY else type,
-            reference = reference,
-            firstDay = add(reference, Calendar.DAY_OF_MONTH, 1),
-            originalDue = due,
-            extendedDue = days?.let { add(due, Calendar.DAY_OF_MONTH, it) },
+            reference = result.reference,
+            firstDay = result.firstDay,
+            originalDue = result.originalDue,
+            extendedDue = result.extendedDue,
             extensionDays = days
         )
     }
