@@ -2,6 +2,8 @@
 
 Aplicación Android gratuita en español basada en TKWeek. El lanzador abre la calculadora penal del Perú. No requiere registro, servidor, base de datos ni acceso a contactos, llamadas o calendario. El cálculo funciona sin conexión; los enlaces se abren en el navegador.
 
+Elige la etapa, el supuesto y la fecha en el formulario. **Calcular vencimiento** abre el cuadro de plazos, donde aparece primero la fecha calculada. **Editar cálculo** y el botón Atrás recuperan los datos del formulario. El icono de libro abre las fuentes y el alcance.
+
 ## Compilar y probar
 
 Requisitos: Android SDK 37 y JDK 21. El plugin de Android resuelve las herramientas de compilación (la comprobación local utilizó Build Tools 36.0.0). Se conserva el aprovisionamiento de toolchains de TKWeek. `local.properties`, ignorado por Git, permite indicar `sdk.dir`.

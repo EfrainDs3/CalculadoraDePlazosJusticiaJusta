@@ -139,7 +139,8 @@ data class ProcessResult(
     val countingDescription: String,
     val calendarConfirmed: Boolean,
     val nonWorkingDateCount: Int,
-    val notes: List<String>
+    val notes: List<String>,
+    val cumulativeTerm: String? = null
 )
 
 /** Does not infer effective notification dates or supply an official judicial calendar. */
@@ -182,6 +183,7 @@ object ProcessCalculator {
 
         var extendedDue: Calendar? = null
         var extensionFirstDay: Calendar? = null
+        var cumulativeTerm: String? = null
         var appliedTerm = if (rule.isBusinessDays) "$amount días hábiles" else termText(amount, unit)
         if (rule.supportsExtension) {
             if (request.extensionGranted) {
@@ -196,6 +198,8 @@ object ProcessCalculator {
                 extendedDue = advance(originalDue, extensionUnit.calendarField, extension)
                 extensionFirstDay = advance(originalDue, Calendar.DAY_OF_MONTH, 1)
                 appliedTerm += " + ${termText(extension, extensionUnit)}"
+                cumulativeTerm = if (ordinary) termText(amount + extension, unit)
+                    else "$amount + $extension meses, en dos intervalos sucesivos"
                 if (!ordinary) {
                     notes += "La prórroga exige concesión judicial. Se cuenta desde el vencimiento original en un segundo intervalo mensual; no se reemplaza por una suma directa de 16 meses desde la referencia."
                     if (extendedDue.get(Calendar.DAY_OF_MONTH) != originalDue.get(Calendar.DAY_OF_MONTH)) {
@@ -226,7 +230,7 @@ object ProcessCalculator {
 
         return ProcessResult(rule, reference, firstDay, originalDue, extendedDue, extensionFirstDay,
             appliedTerm, rule.legalBasis, rule.authority, countingDescription,
-            rule.isBusinessDays && request.calendarConfirmed, nonWorkingDates.size, notes.toList())
+            rule.isBusinessDays && request.calendarConfirmed, nonWorkingDates.size, notes.toList(), cumulativeTerm)
     }
 
     private val FiscalTermUnit.calendarField: Int
