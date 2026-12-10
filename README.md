@@ -118,7 +118,7 @@ Compartir `publicPageUrl` desde Instagram, TikTok o mensajes.
 
 ## Licencia y proyecto activo
 
-Se conserva `LICENSE` (MIT), los avisos de autoría de TKWeek y las atribuciones de dependencias. La pantalla permite consultar las licencias. El código histórico permanece para reutilización, pero el lanzador abre la calculadora y ya no programa las alarmas del calendario anterior.
+El APK incluye la licencia MIT y los avisos de autoría de TKWeek en `assets/licenses/TKWeek.txt`. Se conservan `LICENSE` y las atribuciones de dependencias. El código histórico permanece para reutilización, pero el lanzador abre la calculadora y ya no programa las alarmas del calendario anterior.
 
 La copia anidada `CalculadoraPlasosJusticiaJusta/` es una copia local ignorada. El proyecto activo y los cambios están en la raíz.
 

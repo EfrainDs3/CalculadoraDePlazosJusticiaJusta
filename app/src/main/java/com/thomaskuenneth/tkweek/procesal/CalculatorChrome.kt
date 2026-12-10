@@ -27,7 +27,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
-import com.thomaskuenneth.tkweek.OpenSourceLicensesActivity
 
 @Composable
 internal fun CalculatorBar(brand: String, secondary: Boolean, onBack: () -> Unit, onSources: () -> Unit) {
@@ -101,9 +100,6 @@ internal fun CalculatorSources(brand: String, publicPageUrl: String) {
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Text("Una herramienta gratuita de $brand. Tus fechas se calculan en el dispositivo.", style = MaterialTheme.typography.bodyMedium)
         if (publicPageUrl.startsWith("https://")) SourceLink("Visitar $brand") { open(publicPageUrl) }
-        TextButton(onClick = { context.startActivity(Intent(context, OpenSourceLicensesActivity::class.java)) }) {
-            Text("Licencias · TKWeek (MIT)")
-        }
     }
 }
 
