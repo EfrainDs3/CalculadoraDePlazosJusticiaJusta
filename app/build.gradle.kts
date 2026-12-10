@@ -59,6 +59,13 @@ android {
                 include = false
             }
         }
+        // Small, directly installable update for devices running the shared test APK.
+        create("compact") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".debug"
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += listOf("release")
+        }
         // Store screenshots must show the release app - the release build type stays
         // unsigned so its APK remains the one that gets published. This build type is a
         // signed copy of it, used only by :screenshots. Shrinking is off because a

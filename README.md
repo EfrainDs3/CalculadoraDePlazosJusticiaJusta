@@ -16,6 +16,8 @@ Desde la raíz, en PowerShell:
 
 El APK de prueba se genera con firma debug en `app/build/outputs/apk/debug/Calculadora de Plazos Jus-Jus.apk`.
 
+Para compartir una prueba más ligera, ejecuta `.\gradlew.bat :app:assembleCompact`. El archivo `app/build/outputs/apk/compact/Calculadora de Plazos Jus-Jus.apk` usa la optimización de código y recursos de release. Conserva el identificador de la app de prueba y, al compilar con la misma clave debug, se instala sobre la versión de prueba anterior.
+
 Pruebas de interfaz con un emulador o teléfono conectado:
 
 ```powershell
