@@ -9,6 +9,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.MenuBook
+import androidx.compose.material.icons.outlined.DarkMode
+import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -29,17 +31,28 @@ import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
 
 @Composable
-internal fun CalculatorBar(brand: String, secondary: Boolean, onBack: () -> Unit, onSources: () -> Unit) {
+internal fun CalculatorBar(brand: String, secondary: Boolean, darkMode: Boolean,
+    onToggleTheme: () -> Unit, onBack: () -> Unit, onSources: () -> Unit) {
     Surface(color = MaterialTheme.colorScheme.surface) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Box(Modifier.widthIn(max = 640.dp).fillMaxWidth().height(56.dp).padding(horizontal = 8.dp)) {
-                CompanyLogo(brand, Modifier.align(Alignment.Center).width(142.dp).testTag("company_logo"))
+                Surface(modifier = Modifier.align(Alignment.Center), shape = RoundedCornerShape(8.dp),
+                    color = if (darkMode) Color(0xFFEAF7F7) else MaterialTheme.colorScheme.surface) {
+                    CompanyLogo(brand, Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                        .width(142.dp).testTag("company_logo"))
+                }
+                IconButton(onClick = onToggleTheme,
+                    modifier = Modifier.align(Alignment.CenterEnd)) {
+                    Icon(if (darkMode) Icons.Outlined.LightMode else Icons.Outlined.DarkMode,
+                        if (darkMode) "Activar modo claro" else "Activar modo oscuro",
+                        tint = MaterialTheme.colorScheme.primary)
+                }
                 if (secondary) {
                     IconButton(onClick = onBack, modifier = Modifier.align(Alignment.CenterStart)) {
                         Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Volver a la calculadora")
                     }
                 } else {
-                    IconButton(onClick = onSources, modifier = Modifier.align(Alignment.CenterEnd).testTag("sources")) {
+                    IconButton(onClick = onSources, modifier = Modifier.align(Alignment.CenterStart).testTag("sources")) {
                         Icon(Icons.Outlined.MenuBook, "Fuentes y alcance", tint = MaterialTheme.colorScheme.primary)
                     }
                 }
@@ -52,7 +65,7 @@ internal fun CalculatorBar(brand: String, secondary: Boolean, onBack: () -> Unit
 @Composable
 internal fun CalculatorHeading() {
     Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp),
-        color = MaterialTheme.colorScheme.onPrimaryContainer, contentColor = Color.White) {
+        color = MaterialTheme.colorScheme.tertiaryContainer, contentColor = MaterialTheme.colorScheme.onTertiaryContainer) {
         Column(Modifier.fillMaxWidth().drawBehind {
             // Fine rules echo the horizontal steps in the firm's mark.
             val step = 8.dp.toPx()
@@ -71,7 +84,7 @@ internal fun CalculatorHeading() {
                     fontSize = 28.sp, lineHeight = 32.sp, lineBreak = LineBreak.Heading),
                 textAlign = TextAlign.Center)
             Text("Código Procesal Penal del Perú", style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.secondaryContainer, textAlign = TextAlign.Center)
+                color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.88f), textAlign = TextAlign.Center)
         }
     }
 }

@@ -31,12 +31,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.thomaskuenneth.tkweek.R
 import java.util.Calendar
 import java.util.Locale
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ProcessCalculatorScreen(brandName: String, publicPageUrl: String) {
+fun ProcessCalculatorScreen(brandName: String, publicPageUrl: String, darkMode: Boolean, onToggleTheme: () -> Unit) {
     val focus = LocalFocusManager.current
     var date by rememberSaveable { mutableStateOf(DeadlineCalculator.format(DeadlineCalculator.today())) }
     var ruleName by rememberSaveable { mutableStateOf(ProcessRule.ORDINARY.name) }
@@ -89,7 +90,8 @@ fun ProcessCalculatorScreen(brandName: String, publicPageUrl: String) {
         horizontalAlignment = Alignment.CenterHorizontally) {
         if (!imeVisible || result != null || showSources) {
             CalculatorBar(brandName, secondary = result != null || showSources,
-                onBack = ::returnToForm, onSources = { focus.clearFocus(); showSources = true })
+                darkMode = darkMode, onToggleTheme = onToggleTheme, onBack = ::returnToForm,
+                onSources = { focus.clearFocus(); showSources = true })
         }
         when {
             showSources -> CalculatorSources(brandName, publicPageUrl)
@@ -108,7 +110,7 @@ fun ProcessCalculatorScreen(brandName: String, publicPageUrl: String) {
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                             RulePicker(rule, ::selectRule)
                             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                            ReferenceField(rule, date) {
+                            ReferenceField(rule, date, darkMode) {
                                 submitted = false
                                 confirmed = false
                                 date = it
@@ -201,7 +203,7 @@ fun ProcessCalculatorScreen(brandName: String, publicPageUrl: String) {
 }
 
 @Composable
-private fun ReferenceField(rule: ProcessRule, date: String, onChange: (String) -> Unit) {
+private fun ReferenceField(rule: ProcessRule, date: String, darkMode: Boolean, onChange: (String) -> Unit) {
     val context = LocalContext.current
     val focus = LocalFocusManager.current
     Text(rule.referenceLabel, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
@@ -213,7 +215,8 @@ private fun ReferenceField(rule: ProcessRule, date: String, onChange: (String) -
             IconButton(onClick = {
                 focus.clearFocus()
                 val current = runCatching { DeadlineCalculator.parse(date) }.getOrElse { DeadlineCalculator.today() }
-                DatePickerDialog(context, { _, year, month, day ->
+                val theme = if (darkMode) R.style.CalculatorCalendarDark else R.style.CalculatorCalendarLight
+                DatePickerDialog(context, theme, { _, year, month, day ->
                     onChange(String.format(Locale.ROOT, "%02d/%02d/%04d", day, month + 1, year))
                 }, current.get(Calendar.YEAR), current.get(Calendar.MONTH), current.get(Calendar.DAY_OF_MONTH)).apply {
                     datePicker.minDate = DeadlineCalculator.parse("01/01/1900").timeInMillis

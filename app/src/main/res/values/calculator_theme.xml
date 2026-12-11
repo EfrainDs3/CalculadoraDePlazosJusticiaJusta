@@ -12,4 +12,10 @@
         <item name="android:windowSplashScreenBackground">#F4F8F9</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/justicia_symbol</item>
     </style>
+    <style name="CalculatorCalendarLight" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">#007D80</item>
+    </style>
+    <style name="CalculatorCalendarDark" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#65DBD4</item>
+    </style>
 </resources>

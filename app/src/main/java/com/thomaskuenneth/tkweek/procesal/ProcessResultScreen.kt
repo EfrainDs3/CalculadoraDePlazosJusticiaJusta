@@ -26,7 +26,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -112,14 +111,14 @@ private fun DeadlineSummary(result: ProcessResult) {
     }
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        color = colors.onPrimaryContainer,
-        contentColor = Color.White,
+        color = colors.tertiaryContainer,
+        contentColor = colors.onTertiaryContainer,
         shape = RoundedCornerShape(20.dp)
     ) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Outlined.DateRange, contentDescription = null, modifier = Modifier.size(22.dp),
-                    tint = colors.secondaryContainer)
+                    tint = colors.onTertiaryContainer)
                 Text(label, style = MaterialTheme.typography.titleSmall)
             }
             Text(
@@ -128,9 +127,9 @@ private fun DeadlineSummary(result: ProcessResult) {
                 style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold
             )
             if (extended != null) {
-                HorizontalDivider(color = Color.White.copy(alpha = 0.28f))
+                HorizontalDivider(color = colors.onTertiaryContainer.copy(alpha = 0.28f))
                 Text("Vencimiento original · calendario", style = MaterialTheme.typography.bodyMedium,
-                    color = colors.secondaryContainer)
+                    color = colors.onTertiaryContainer)
                 Text(DeadlineCalculator.format(result.originalDue), Modifier.testTag("original_due"),
                     style = MaterialTheme.typography.titleLarge)
             }
@@ -139,7 +138,7 @@ private fun DeadlineSummary(result: ProcessResult) {
                     if (result.calendarConfirmed) "Calendario confirmado por el usuario"
                     else "PROVISIONAL · calendario sin confirmar",
                     modifier = Modifier.testTag("calendar_status"),
-                    color = colors.secondaryContainer, style = MaterialTheme.typography.labelLarge
+                    color = colors.onTertiaryContainer, style = MaterialTheme.typography.labelLarge
                 )
             }
         }
