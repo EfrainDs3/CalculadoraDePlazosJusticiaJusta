@@ -17,6 +17,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 
+internal val companyLogoOffset = IntOffset(119, 441)
+internal val companyLogoSize = IntSize(836, 208)
+
 /** Original client artwork is rendered without its transparent outer padding. */
 @Composable
 fun CompanyLogo(brandName: String, modifier: Modifier = Modifier) {
@@ -26,10 +29,10 @@ fun CompanyLogo(brandName: String, modifier: Modifier = Modifier) {
             BitmapFactory.decodeStream(it).asImageBitmap()
         }
     }
-    Canvas(modifier.aspectRatio(836f / 208f).semantics {
+    Canvas(modifier.aspectRatio(companyLogoSize.width.toFloat() / companyLogoSize.height).semantics {
         contentDescription = "$brandName · Abogados Penalistas"
     }) {
-        drawImage(logo, srcOffset = IntOffset(119, 441), srcSize = IntSize(836, 208),
+        drawImage(logo, srcOffset = companyLogoOffset, srcSize = companyLogoSize,
             dstSize = IntSize(size.width.toInt(), size.height.toInt()), filterQuality = FilterQuality.High)
     }
 }

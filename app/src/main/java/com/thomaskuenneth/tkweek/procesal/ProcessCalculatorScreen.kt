@@ -49,6 +49,7 @@ fun ProcessCalculatorScreen(brandName: String, publicPageUrl: String, darkMode: 
     var excludedDates by rememberSaveable { mutableStateOf("") }
     var confirmed by rememberSaveable { mutableStateOf(false) }
     var submitted by rememberSaveable { mutableStateOf(false) }
+    var revealResult by remember { mutableStateOf(false) }
     var showSources by rememberSaveable { mutableStateOf(false) }
     var showCriteria by rememberSaveable { mutableStateOf(false) }
     val formScroll = rememberScrollState()
@@ -82,9 +83,14 @@ fun ProcessCalculatorScreen(brandName: String, publicPageUrl: String, darkMode: 
         focus.clearFocus()
         showSources = false
         submitted = false
+        revealResult = false
     }
 
     BackHandler(enabled = result != null || showSources) { returnToForm() }
+    if (result != null && revealResult) {
+        LogoTransition(brandName, status = "Preparando resultado…") { revealResult = false }
+        return
+    }
     val imeVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
     Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding(),
         horizontalAlignment = Alignment.CenterHorizontally) {
@@ -187,7 +193,11 @@ fun ProcessCalculatorScreen(brandName: String, publicPageUrl: String, darkMode: 
                             if (error != null) Text(error, color = MaterialTheme.colorScheme.error,
                                 modifier = Modifier.testTag("error").semantics { liveRegion = LiveRegionMode.Polite },
                                 style = MaterialTheme.typography.bodyMedium)
-                            Button(onClick = { focus.clearFocus(); submitted = true },
+                            Button(onClick = {
+                                focus.clearFocus()
+                                revealResult = true
+                                submitted = true
+                            },
                                 modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("calculate"),
                                 shape = RoundedCornerShape(14.dp)) {
                                 Text("Calcular vencimiento", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)

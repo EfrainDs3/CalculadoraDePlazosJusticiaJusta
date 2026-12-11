@@ -34,7 +34,10 @@ class ProcesalCalculatorActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val preferences = getPreferences(MODE_PRIVATE)
         val brand = JSONObject(assets.open("brand.json").bufferedReader().use { it.readText() })
+        val brandName = brand.optString("brandName")
+        val publicPageUrl = brand.optString("publicPageUrl")
         setContent {
+            var showIntro by remember { mutableStateOf(savedInstanceState == null) }
             var overrideDark by remember {
                 mutableStateOf(if (preferences.contains("dark_mode")) preferences.getBoolean("dark_mode", false) else null)
             }
@@ -47,9 +50,13 @@ class ProcesalCalculatorActivity : ComponentActivity() {
             }
             MaterialTheme(colorScheme = if (darkMode) BrandIdentity.dark else BrandIdentity.light) {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                    ProcessCalculatorScreen(brand.optString("brandName"), brand.optString("publicPageUrl"), darkMode) {
-                        overrideDark = !darkMode
-                        preferences.edit().putBoolean("dark_mode", !darkMode).apply()
+                    if (showIntro) {
+                        LogoTransition(brandName) { showIntro = false }
+                    } else {
+                        ProcessCalculatorScreen(brandName, publicPageUrl, darkMode) {
+                            overrideDark = !darkMode
+                            preferences.edit().putBoolean("dark_mode", !darkMode).apply()
+                        }
                     }
                 }
             }
