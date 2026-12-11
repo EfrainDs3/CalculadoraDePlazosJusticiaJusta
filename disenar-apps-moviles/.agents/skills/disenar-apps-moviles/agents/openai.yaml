@@ -1,0 +1,14 @@
+interface:
+  display_name: Diseño de apps móviles
+  short_description: Diseña y revisa pantallas móviles para Android e iOS
+  default_prompt: Usa $disenar-apps-moviles para rediseñar la pantalla principal de
+    mi app con los componentes del proyecto.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
