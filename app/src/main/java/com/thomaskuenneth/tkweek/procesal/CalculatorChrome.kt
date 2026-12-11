@@ -17,7 +17,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
@@ -36,11 +35,7 @@ internal fun CalculatorBar(brand: String, secondary: Boolean, darkMode: Boolean,
     Surface(color = MaterialTheme.colorScheme.surface) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Box(Modifier.widthIn(max = 640.dp).fillMaxWidth().height(56.dp).padding(horizontal = 8.dp)) {
-                Surface(modifier = Modifier.align(Alignment.Center), shape = RoundedCornerShape(8.dp),
-                    color = if (darkMode) Color(0xFFEAF7F7) else MaterialTheme.colorScheme.surface) {
-                    CompanyLogo(brand, Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                        .width(142.dp).testTag("company_logo"))
-                }
+                CompanyLogo(brand, Modifier.align(Alignment.Center).width(142.dp).testTag("company_logo"))
                 IconButton(onClick = onToggleTheme,
                     modifier = Modifier.align(Alignment.CenterEnd)) {
                     Icon(if (darkMode) Icons.Outlined.LightMode else Icons.Outlined.DarkMode,
