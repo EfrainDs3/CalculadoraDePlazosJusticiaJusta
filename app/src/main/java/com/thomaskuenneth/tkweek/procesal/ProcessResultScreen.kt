@@ -75,7 +75,7 @@ fun ProcessResultScreen(result: ProcessResult, darkMode: Boolean, onBack: () -> 
             ) {
                 Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     DetailHeading("Detalle del cómputo")
-                    ResultFact("Supuesto procesal", result.rule.title)
+                    ResultFact("Tipo de investigación", result.rule.title)
                     ResultFact("Plazo aplicado", result.appliedTerm)
                     result.cumulativeTerm?.let { ResultFact("Plazo acumulado", it) }
                     HorizontalDivider(color = colors.outlineVariant)

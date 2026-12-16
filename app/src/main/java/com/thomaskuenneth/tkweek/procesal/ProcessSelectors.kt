@@ -115,7 +115,7 @@ fun RulePicker(rule: ProcessRule, onSelect: (ProcessRule) -> Unit) {
     var expanded by remember(rule.stage) { mutableStateOf(false) }
     val colors = MaterialTheme.colorScheme
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Supuesto procesal", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+        Text("Tipo de investigación", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val anchorWidth = maxWidth
             Surface(
@@ -124,7 +124,7 @@ fun RulePicker(rule: ProcessRule, onSelect: (ProcessRule) -> Unit) {
             ) {
                 Row(
                     Modifier.fillMaxWidth().testTag("rule_picker")
-                        .clickable(role = Role.Button, onClickLabel = "Elegir supuesto procesal") { expanded = true }
+                        .clickable(role = Role.Button, onClickLabel = "Elegir tipo de investigación") { expanded = true }
                         .heightIn(min = 56.dp).padding(horizontal = 14.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
