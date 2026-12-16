@@ -24,7 +24,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -46,18 +45,18 @@ fun ProcessCalculatorScreen(brandName: String, publicPageUrl: String, darkMode: 
     var custom by rememberSaveable { mutableStateOf(false) }
     var customTerm by rememberSaveable { mutableStateOf("") }
     var unitName by rememberSaveable { mutableStateOf(FiscalTermUnit.DAYS.name) }
-    var excludedDates by rememberSaveable { mutableStateOf("") }
-    var confirmed by rememberSaveable { mutableStateOf(false) }
     var submitted by rememberSaveable { mutableStateOf(false) }
     var revealResult by remember { mutableStateOf(false) }
     var showSources by rememberSaveable { mutableStateOf(false) }
     var showCriteria by rememberSaveable { mutableStateOf(false) }
     val formScroll = rememberScrollState()
-    val rule = ProcessRule.valueOf(ruleName)
+    val restoredRule = ProcessRule.entries.firstOrNull { it.name == ruleName && it.stage in calculatorStages }
+    val rule = restoredRule ?: ProcessRule.ORDINARY
     val request = ProcessRequest(date, rule, granted, extension, custom, customTerm,
-        FiscalTermUnit.valueOf(unitName), if (rule.isBusinessDays) excludedDates else "", confirmed)
-    val calculation = remember(submitted, request) {
-        if (submitted) {
+        FiscalTermUnit.valueOf(unitName))
+    val calculateRequested = submitted && restoredRule != null
+    val calculation = remember(calculateRequested, request) {
+        if (calculateRequested) {
             try { Result.success(ProcessCalculator.calculate(request)) }
             catch (invalid: IllegalArgumentException) { Result.failure(invalid) }
         } else null
@@ -75,7 +74,6 @@ fun ProcessCalculatorScreen(brandName: String, publicPageUrl: String, darkMode: 
         custom = false
         customTerm = ""
         unitName = FiscalTermUnit.DAYS.name
-        confirmed = false
         showCriteria = false
     }
 
@@ -118,7 +116,6 @@ fun ProcessCalculatorScreen(brandName: String, publicPageUrl: String, darkMode: 
                             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                             ReferenceField(rule, date, darkMode) {
                                 submitted = false
-                                confirmed = false
                                 date = it
                             }
                             if (rule == ProcessRule.COMPLEX || rule == ProcessRule.COMPLEX_EXTENSION) {
@@ -169,20 +166,6 @@ fun ProcessCalculatorScreen(brandName: String, publicPageUrl: String, darkMode: 
                                 FieldNote(if (complex) "La prórroga se cuenta desde el vencimiento original de los 8 meses. Revisa las fechas de la resolución judicial."
                                     else LegalNotes.EXTENSION)
                             }
-                            if (rule.isBusinessDays) {
-                                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                                Text("Calendario de días hábiles", style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
-                                FieldNote("Se excluyen sábados y domingos. Añade los feriados y cada día de suspensión aplicable en tu sede.")
-                                OutlinedTextField(value = excludedDates, onValueChange = { submitted = false; excludedDates = it; confirmed = false },
-                                    label = { Text("Días inhábiles adicionales") }, placeholder = { Text("02/04/2026, 03/04/2026") },
-                                    minLines = 2, maxLines = 4, modifier = Modifier.fillMaxWidth().testTag("non_working_dates"))
-                                FieldNote("Usa dd/mm/aaaa y separa las fechas por comas o saltos de línea.")
-                                LabeledCheck(confirmed, "Revisé los feriados y suspensiones del período", "calendar_confirmed") {
-                                    submitted = false
-                                    confirmed = it
-                                }
-                                if (!confirmed) FieldNote("El vencimiento será provisional hasta que confirmes el calendario.")
-                            }
                         }
                     }
                 }
@@ -195,6 +178,7 @@ fun ProcessCalculatorScreen(brandName: String, publicPageUrl: String, darkMode: 
                                 style = MaterialTheme.typography.bodyMedium)
                             Button(onClick = {
                                 focus.clearFocus()
+                                ruleName = rule.name
                                 revealResult = true
                                 submitted = true
                             },

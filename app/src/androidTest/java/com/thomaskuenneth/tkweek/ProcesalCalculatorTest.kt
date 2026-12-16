@@ -5,7 +5,6 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
-import androidx.test.espresso.Espresso
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -187,39 +186,20 @@ class ProcesalCalculatorTest {
         }
     }
 
-    @Test fun controlDistinguishesProvisionalAndConfirmedCalendar() {
+    @Test fun onlyResearchStagesAreSelectable() {
         launch().use {
+            compose.onNodeWithTag("stage_CONTROL").assertDoesNotExist()
+            compose.onNodeWithTag("stage_PRELIMINARY").assertIsDisplayed()
+            compose.onNodeWithTag("stage_PREPARATORY").assertIsDisplayed()
             date()
-            tap("stage_CONTROL")
-            selectRule(1)
+            tap("stage_PRELIMINARY")
             calculate()
-            compose.onNodeWithTag("original_due").performScrollTo().assertTextEquals("24/03/2026")
-            compose.onNodeWithTag("calendar_status").assertTextContains("PROVISIONAL", substring = true)
-            Espresso.pressBack()
+            compose.onNodeWithTag("original_due").performScrollTo().assertTextEquals("09/05/2026")
+            editCalculation()
             compose.onNodeWithTag("reference").assertTextContains("10/03/2026")
-            compose.onNodeWithTag("result").assertDoesNotExist()
-            // Simulated suspension for this test, not an assertion of an official holiday.
-            compose.onNodeWithTag("non_working_dates").performScrollTo().performTextReplacement("19/03/2026")
-            settleKeyboard()
-            compose.onNodeWithTag("calendar_confirmed").performScrollTo().performClick()
-            calculate()
-            compose.onNodeWithTag("original_due").performScrollTo().assertTextEquals("25/03/2026")
-            compose.onNodeWithTag("calendar_status").assertTextContains("confirmado", substring = true)
-        }
-    }
-
-    @Test fun invalidControlCalendarDoesNotBlockAChangeToNaturalDays() {
-        launch().use {
-            date()
-            tap("stage_CONTROL")
-            compose.onNodeWithTag("non_working_dates").performScrollTo().performTextReplacement("31/02/2026")
-            calculate()
-            compose.onNodeWithTag("error").assertExists()
-            compose.onNodeWithTag("result").assertDoesNotExist()
             tap("stage_PREPARATORY")
             calculate()
             compose.onNodeWithTag("original_due").performScrollTo().assertTextEquals("08/07/2026")
-            compose.onNodeWithTag("calendar_status").assertDoesNotExist()
         }
     }
 }

@@ -38,8 +38,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -47,12 +45,11 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
-private val ProcessStage.label: String
-    get() = when (this) {
-        ProcessStage.PRELIMINARY -> "Preliminares"
-        ProcessStage.PREPARATORY -> "Preparatoria"
-        ProcessStage.CONTROL -> "Control"
-    }
+private val stageLabels = linkedMapOf(
+    ProcessStage.PRELIMINARY to "Preliminares",
+    ProcessStage.PREPARATORY to "Preparatoria"
+)
+internal val calculatorStages: Set<ProcessStage> = stageLabels.keys
 
 @Composable
 fun StageSection(stage: ProcessStage, onSelect: (ProcessStage) -> Unit) {
@@ -60,8 +57,8 @@ fun StageSection(stage: ProcessStage, onSelect: (ProcessStage) -> Unit) {
     val labelStyle = MaterialTheme.typography.labelLarge
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
-    val segmentWidths = ProcessStage.entries.map { option ->
-        val width = measurer.measure(option.label, labelStyle.copy(fontWeight = FontWeight.Bold)).size.width
+    val segmentWidth = stageLabels.values.maxOf { label ->
+        val width = measurer.measure(label, labelStyle.copy(fontWeight = FontWeight.Bold)).size.width
         with(density) { width.toDp() } + 16.dp
     }
 
@@ -72,17 +69,17 @@ fun StageSection(stage: ProcessStage, onSelect: (ProcessStage) -> Unit) {
                 .selectableGroup().padding(4.dp)
         ) {
             val gap = 2.dp
-            val rowWidth = segmentWidths.fold(gap * (segmentWidths.size - 1)) { total, width -> total + width }
+            val rowWidth = segmentWidth * stageLabels.size + gap * (stageLabels.size - 1)
             if (rowWidth <= maxWidth) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
-                    ProcessStage.entries.forEachIndexed { index, option ->
-                        StageSegment(option, option == stage, onSelect, Modifier.weight(segmentWidths[index].value))
+                    stageLabels.forEach { (option, label) ->
+                        StageSegment(option, label, option == stage, onSelect, Modifier.weight(1f))
                     }
                 }
             } else {
                 Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(gap)) {
-                    ProcessStage.entries.forEach { option ->
-                        StageSegment(option, option == stage, onSelect, Modifier.fillMaxWidth())
+                    stageLabels.forEach { (option, label) ->
+                        StageSegment(option, label, option == stage, onSelect, Modifier.fillMaxWidth())
                     }
                 }
             }
@@ -91,7 +88,8 @@ fun StageSection(stage: ProcessStage, onSelect: (ProcessStage) -> Unit) {
 }
 
 @Composable
-private fun StageSegment(option: ProcessStage, active: Boolean, onSelect: (ProcessStage) -> Unit, modifier: Modifier) {
+private fun StageSegment(option: ProcessStage, label: String, active: Boolean,
+    onSelect: (ProcessStage) -> Unit, modifier: Modifier) {
     val colors = MaterialTheme.colorScheme
     Box(
         modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(10.dp))
@@ -102,10 +100,7 @@ private fun StageSegment(option: ProcessStage, active: Boolean, onSelect: (Proce
         contentAlignment = Alignment.Center
     ) {
         Text(
-            option.label,
-            modifier = if (option == ProcessStage.CONTROL) Modifier.clearAndSetSemantics {
-                contentDescription = "Control y decisión"
-            } else Modifier,
+            label,
             style = MaterialTheme.typography.labelLarge,
             fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
             color = if (active) colors.onPrimary else colors.onSurfaceVariant,
