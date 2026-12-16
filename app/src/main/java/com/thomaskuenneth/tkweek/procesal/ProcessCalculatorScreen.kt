@@ -42,7 +42,6 @@ fun ProcessCalculatorScreen(brandName: String, publicPageUrl: String, darkMode: 
     var ruleName by rememberSaveable { mutableStateOf(ProcessRule.ORDINARY.name) }
     var granted by rememberSaveable { mutableStateOf(false) }
     var extension by rememberSaveable { mutableStateOf("") }
-    var custom by rememberSaveable { mutableStateOf(false) }
     var customTerm by rememberSaveable { mutableStateOf("") }
     var unitName by rememberSaveable { mutableStateOf(FiscalTermUnit.DAYS.name) }
     var submitted by rememberSaveable { mutableStateOf(false) }
@@ -52,8 +51,8 @@ fun ProcessCalculatorScreen(brandName: String, publicPageUrl: String, darkMode: 
     val formScroll = rememberScrollState()
     val restoredRule = ProcessRule.entries.firstOrNull { it.name == ruleName && it.stage in calculatorStages }
     val rule = restoredRule ?: ProcessRule.ORDINARY
-    val request = ProcessRequest(date, rule, granted, extension, custom, customTerm,
-        FiscalTermUnit.valueOf(unitName))
+    val request = ProcessRequest(date, rule, granted, extension,
+        customTermText = customTerm, customTermUnit = FiscalTermUnit.valueOf(unitName))
     val calculateRequested = submitted && restoredRule != null
     val calculation = remember(calculateRequested, request) {
         if (calculateRequested) {
@@ -71,7 +70,6 @@ fun ProcessCalculatorScreen(brandName: String, publicPageUrl: String, darkMode: 
         submitted = false
         granted = false
         extension = ""
-        custom = false
         customTerm = ""
         unitName = FiscalTermUnit.DAYS.name
         showCriteria = false
@@ -99,7 +97,7 @@ fun ProcessCalculatorScreen(brandName: String, publicPageUrl: String, darkMode: 
         }
         when {
             showSources -> CalculatorSources(brandName, publicPageUrl)
-            result != null -> ProcessResultScreen(result, ::returnToForm)
+            result != null -> ProcessResultScreen(result, darkMode, ::returnToForm)
             else -> {
                 Column(Modifier.weight(1f).widthIn(max = 640.dp).fillMaxWidth().verticalScroll(formScroll)
                     .padding(horizontal = 16.dp, vertical = 16.dp),
@@ -128,29 +126,21 @@ fun ProcessCalculatorScreen(brandName: String, publicPageUrl: String, darkMode: 
                                 }
                             }
                             if (rule.stage == ProcessStage.PRELIMINARY) {
-                                FieldNote("Aplica a diligencias sin persona detenida. Usa el plazo distinto que conste en la disposición fiscal.")
+                                FieldNote("Aplica a diligencias sin persona detenida.")
                             }
-                            if (rule.supportsCustomTerm) {
-                                if (!rule.requiresCustomTerm) {
-                                    LabeledCheck(custom, "El fiscal fijó un plazo total distinto", "custom_enabled") {
-                                        submitted = false
-                                        custom = it
+                            if (rule.requiresCustomTerm) {
+                                OutlinedTextField(value = customTerm, onValueChange = { submitted = false; customTerm = it },
+                                    label = { Text("Plazo total de la disposición fiscal") }, singleLine = true,
+                                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
+                                    modifier = Modifier.fillMaxWidth().testTag("custom_term"))
+                                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    FiscalTermUnit.entries.forEach { unit ->
+                                        FilterChip(selected = unitName == unit.name,
+                                            onClick = { submitted = false; unitName = unit.name },
+                                            label = { Text(unit.title) }, modifier = Modifier.testTag("unit_${unit.name}"))
                                     }
                                 }
-                                if (rule.requiresCustomTerm || custom) {
-                                    OutlinedTextField(value = customTerm, onValueChange = { submitted = false; customTerm = it },
-                                        label = { Text("Plazo total fijado por el fiscal") }, singleLine = true,
-                                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
-                                        modifier = Modifier.fillMaxWidth().testTag("custom_term"))
-                                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        FiscalTermUnit.entries.forEach { unit ->
-                                            FilterChip(selected = unitName == unit.name,
-                                                onClick = { submitted = false; unitName = unit.name },
-                                                label = { Text(unit.title) }, modifier = Modifier.testTag("unit_${unit.name}"))
-                                        }
-                                    }
-                                    FieldNote("Es el plazo total desde la referencia elegida; no se suma a otros 60 días. La app no califica su razonabilidad.")
-                                }
+                                FieldNote("Ingresa el plazo total desde la fecha de referencia.")
                             }
                             if (rule.supportsExtension) {
                                 val complex = rule == ProcessRule.COMPLEX_EXTENSION

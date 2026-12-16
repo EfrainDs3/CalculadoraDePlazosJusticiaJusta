@@ -8,6 +8,7 @@ import java.util.Calendar
 import java.util.GregorianCalendar
 import java.util.Locale
 import java.util.TimeZone
+import java.util.concurrent.TimeUnit
 
 enum class InvestigationType(val title: String) {
     ORDINARY("Investigación preparatoria ordinaria"),
@@ -41,6 +42,17 @@ object DeadlineCalculator {
     private val spanish = Locale.forLanguageTag("es-PE")
 
     fun today(): Calendar = Calendar.getInstance(peru).also(DateUtilities::clearTimeRelatedFields)
+
+    internal fun daysUntil(due: Calendar, today: Calendar = today()): Long {
+        // Compare civil dates at UTC midnight so an offset change cannot shorten a day.
+        val utc = GregorianCalendar(TimeZone.getTimeZone("UTC"))
+        fun dayNumber(date: Calendar): Long {
+            utc.clear()
+            utc.set(date.get(Calendar.YEAR), date.get(Calendar.MONTH), date.get(Calendar.DAY_OF_MONTH))
+            return TimeUnit.MILLISECONDS.toDays(utc.timeInMillis)
+        }
+        return dayNumber(due) - dayNumber(today)
+    }
 
     fun format(date: Calendar): String = formatter().format(date.time)
 

@@ -14,6 +14,14 @@ class DeadlineCalculatorTest {
         assertNull(result.extendedDue)
     }
 
+    @Test fun daysUntilUsesCalendarDatesAcrossMonthAndYearBoundaries() {
+        val today = DeadlineCalculator.parse("01/01/2028")
+        for ((date, days) in listOf("29/12/2027" to -3L, "31/12/2027" to -1L,
+            "01/01/2028" to 0L, "02/01/2028" to 1L, "06/01/2028" to 5L, "07/01/2028" to 6L)) {
+            assertEquals(days, DeadlineCalculator.daysUntil(DeadlineCalculator.parse(date), today))
+        }
+    }
+
     @Test fun complexEightCalendarMonths() {
         val result = DeadlineCalculator.calculate(reference, InvestigationType.COMPLEX)
         assertEquals("10/11/2026", DeadlineCalculator.format(result.originalDue))

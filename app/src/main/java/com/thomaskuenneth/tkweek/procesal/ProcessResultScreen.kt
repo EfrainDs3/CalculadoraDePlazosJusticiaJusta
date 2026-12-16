@@ -24,8 +24,13 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -33,9 +38,10 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 
 @Composable
-fun ProcessResultScreen(result: ProcessResult, onBack: () -> Unit, modifier: Modifier = Modifier) {
+fun ProcessResultScreen(result: ProcessResult, darkMode: Boolean, onBack: () -> Unit, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
     Box(modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         Column(
@@ -51,7 +57,7 @@ fun ProcessResultScreen(result: ProcessResult, onBack: () -> Unit, modifier: Mod
                 textAlign = TextAlign.Center
             )
 
-            DeadlineSummary(result)
+            DeadlineSummary(result, darkMode)
             OutlinedButton(
                 onClick = onBack,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("edit_calculation"),
@@ -100,9 +106,29 @@ fun ProcessResultScreen(result: ProcessResult, onBack: () -> Unit, modifier: Mod
 }
 
 @Composable
-private fun DeadlineSummary(result: ProcessResult) {
+private fun DeadlineSummary(result: ProcessResult, darkMode: Boolean) {
     val colors = MaterialTheme.colorScheme
     val extended = result.extendedDue
+    val due = extended ?: result.originalDue
+    var today by remember { mutableStateOf(DeadlineCalculator.today()) }
+    LifecycleResumeEffect(Unit) {
+        today = DeadlineCalculator.today()
+        onPauseOrDispose {}
+    }
+    val daysLeft = DeadlineCalculator.daysUntil(due, today)
+    val (container, content) = when {
+        daysLeft < 0 -> colors.errorContainer to colors.onErrorContainer
+        daysLeft <= 5 -> if (darkMode) Color(0xFF513B05) to Color(0xFFFFDF86)
+            else Color(0xFFFFE39A) to Color(0xFF392800)
+        else -> colors.tertiaryContainer to colors.onTertiaryContainer
+    }
+    val status = when {
+        daysLeft < -1 -> "Venció hace ${-daysLeft} días"
+        daysLeft == -1L -> "Venció hace 1 día"
+        daysLeft == 0L -> "Vence hoy"
+        daysLeft == 1L -> "Falta 1 día para el vencimiento"
+        else -> "Faltan $daysLeft días para el vencimiento"
+    }
     val label = when {
         extended != null -> "Vencimiento con prórroga · calendario"
         result.rule.isBusinessDays -> "Vencimiento por días hábiles"
@@ -111,25 +137,26 @@ private fun DeadlineSummary(result: ProcessResult) {
     }
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        color = colors.tertiaryContainer,
-        contentColor = colors.onTertiaryContainer,
+        color = container,
+        contentColor = content,
         shape = RoundedCornerShape(20.dp)
     ) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Outlined.DateRange, contentDescription = null, modifier = Modifier.size(22.dp),
-                    tint = colors.onTertiaryContainer)
+                    tint = content)
                 Text(label, style = MaterialTheme.typography.titleSmall)
             }
             Text(
-                DeadlineCalculator.format(extended ?: result.originalDue),
+                DeadlineCalculator.format(due),
                 modifier = Modifier.testTag(if (extended == null) "original_due" else "extended_due"),
                 style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold
             )
+            Text(status, modifier = Modifier.testTag("deadline_status"),
+                style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
             if (extended != null) {
-                HorizontalDivider(color = colors.onTertiaryContainer.copy(alpha = 0.28f))
-                Text("Vencimiento original · calendario", style = MaterialTheme.typography.bodyMedium,
-                    color = colors.onTertiaryContainer)
+                HorizontalDivider(color = content.copy(alpha = 0.28f))
+                Text("Vencimiento original · calendario", style = MaterialTheme.typography.bodyMedium)
                 Text(DeadlineCalculator.format(result.originalDue), Modifier.testTag("original_due"),
                     style = MaterialTheme.typography.titleLarge)
             }
@@ -138,7 +165,7 @@ private fun DeadlineSummary(result: ProcessResult) {
                     if (result.calendarConfirmed) "Calendario confirmado por el usuario"
                     else "PROVISIONAL · calendario sin confirmar",
                     modifier = Modifier.testTag("calendar_status"),
-                    color = colors.onTertiaryContainer, style = MaterialTheme.typography.labelLarge
+                    style = MaterialTheme.typography.labelLarge
                 )
             }
         }

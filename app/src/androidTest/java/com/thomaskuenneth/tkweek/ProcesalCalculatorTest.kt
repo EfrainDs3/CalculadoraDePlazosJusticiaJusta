@@ -10,10 +10,12 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.thomaskuenneth.tkweek.procesal.ProcesalCalculatorActivity
+import com.thomaskuenneth.tkweek.procesal.DeadlineCalculator
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.util.Calendar
 
 @RunWith(AndroidJUnit4::class)
 class ProcesalCalculatorTest {
@@ -160,18 +162,15 @@ class ProcesalCalculatorTest {
         }
     }
 
-    @Test fun preliminaryFixedAndFiscalTermsUseTheirOwnStage() {
+    @Test fun preliminarySimpleUses60DaysAndComplexUsesTheRecordedTerm() {
         launch().use { scenario ->
             date()
             tap("stage_PRELIMINARY")
             calculate()
             compose.onNodeWithTag("original_due").performScrollTo().assertTextEquals("09/05/2026")
             editCalculation()
-            compose.onNodeWithTag("custom_enabled").performScrollTo().performClick()
-            compose.onNodeWithTag("custom_term").performScrollTo().performTextReplacement("45")
-            calculate()
-            compose.onNodeWithTag("original_due").performScrollTo().assertTextEquals("24/04/2026")
-            editCalculation()
+            compose.onNodeWithTag("custom_enabled").assertDoesNotExist()
+            compose.onNodeWithTag("custom_term").assertDoesNotExist()
             selectRule(1)
             calculate()
             compose.onNodeWithTag("error").assertExists()
@@ -183,6 +182,30 @@ class ProcesalCalculatorTest {
             compose.onNodeWithTag("original_due").performScrollTo().assertTextEquals("10/04/2026")
             scenario.recreate()
             compose.onNodeWithTag("original_due").performScrollTo().assertTextEquals("10/04/2026")
+        }
+    }
+
+    @Test fun deadlineStatusUsesFinalDueDateAndDistinguishesTodayFromExpired() {
+        val today = DeadlineCalculator.today()
+        launch().use {
+            for ((daysLeft, status) in listOf(
+                5 to "Faltan 5 días para el vencimiento",
+                0 to "Vence hoy",
+                -3 to "Venció hace 3 días"
+            )) {
+                val reference = DeadlineCalculator.add(today, Calendar.DAY_OF_MONTH, daysLeft - 120)
+                date(DeadlineCalculator.format(reference))
+                calculate()
+                compose.onNodeWithTag("deadline_status").assertTextEquals(status)
+                editCalculation()
+            }
+            val reference = DeadlineCalculator.add(today, Calendar.DAY_OF_MONTH, 5 - 150)
+            date(DeadlineCalculator.format(reference))
+            selectRule(2)
+            tap("granted")
+            compose.onNodeWithTag("extension").performScrollTo().performTextReplacement("30")
+            calculate()
+            compose.onNodeWithTag("deadline_status").assertTextEquals("Faltan 5 días para el vencimiento")
         }
     }
 

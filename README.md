@@ -2,7 +2,7 @@
 
 Aplicación Android gratuita en español basada en TKWeek. El lanzador abre la calculadora penal del Perú. No requiere registro, servidor, base de datos ni acceso a contactos, llamadas o calendario. El cálculo funciona sin conexión; los enlaces se abren en el navegador.
 
-Elige la etapa, el supuesto y la fecha en el formulario. **Calcular vencimiento** abre el cuadro de plazos, donde aparece primero la fecha calculada. **Editar cálculo** y el botón Atrás recuperan los datos del formulario. El icono de libro abre las fuentes y el alcance.
+Elige la etapa, el supuesto y la fecha en el formulario. **Calcular vencimiento** abre el cuadro de plazos, donde aparece primero la fecha calculada junto con los días que faltan o que han pasado desde el vencimiento. La tarjeta aparece en amarillo desde cinco días antes hasta el día del vencimiento y en rojo a partir del día siguiente. El aviso usa días calendario y la fecha de Perú. **Editar cálculo** y el botón Atrás recuperan los datos del formulario. El icono de libro abre las fuentes y el alcance.
 
 ## Compilar y probar
 
@@ -36,14 +36,14 @@ El APK ofrece seis opciones de diligencias preliminares e investigación prepara
 | Prórroga ordinaria | Una prórroga fiscal concedida, de 1 a 60 días naturales, sobre el vencimiento original | Art. 342.1 |
 | Preparatoria compleja | 8 meses calendario | Art. 342.2 |
 | Prórroga compleja | Prórroga judicial concedida, de 1 a 8 meses, sobre el vencimiento original | Art. 342.2 |
-| Preliminares simples | 60 días naturales por defecto; permite un plazo fiscal total distinto en días o meses | Art. 334.2 |
+| Preliminares simples | Vencimiento de referencia a 60 días naturales | Art. 334.2 |
 | Preliminares complejas | Exige ingresar el plazo fiscal total fijado, en días o meses; no asigna un plazo predeterminado | Art. 334.2 |
 
 El usuario elige la referencia que corresponda al expediente. Para preliminares debe identificar la fecha de conocimiento fiscal pertinente. La app no determina cuándo surte efecto una notificación, incluidas las electrónicas.
 
 Los días naturales excluyen la referencia y comienzan el día calendario siguiente. Los meses se cuentan de fecha a fecha y se usa el último día del mes cuando falta el equivalente. Cada prórroga se suma al vencimiento original y ambos vencimientos permanecen visibles. Los máximos de 180 días o de 16 meses dependen de que se haya concedido íntegramente la prórroga; no son automáticos. Marcar que fue concedida es una declaración del usuario, y la app no concede ni verifica prórrogas.
 
-En preliminares, un plazo fiscal distinto significa el **plazo total desde la referencia**: no se añade automáticamente a los 60 días. La duración ingresada debe provenir de la disposición fiscal; la aplicación no decide si es razonable.
+En preliminares complejas, el plazo ingresado corresponde al total desde la fecha de referencia. La duración debe provenir de la disposición fiscal.
 
 El APK muestra un vencimiento calendario. Cualquier ajuste por feriados o suspensiones se debe contrastar con el expediente.
 

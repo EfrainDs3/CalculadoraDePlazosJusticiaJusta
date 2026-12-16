@@ -60,7 +60,7 @@ enum class ProcessRule(
     ),
     PRELIMINARY_ORDINARY(
         ProcessStage.PRELIMINARY,
-        "Diligencias preliminares simples u ordinarias", "Preliminares simples", "60 días o plazo total distinto fijado por Fiscalía",
+        "Diligencias preliminares simples u ordinarias", "Preliminares simples", "60 días naturales",
         "Art. 334.2 del CPP; Casación 66-2010, Puno (cómputo natural).",
         "Fiscal de la investigación",
         "Fecha de referencia del conocimiento fiscal del hecho",
