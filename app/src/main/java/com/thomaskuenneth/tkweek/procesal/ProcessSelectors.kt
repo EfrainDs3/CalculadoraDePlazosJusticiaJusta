@@ -43,6 +43,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 
 private val stageLabels = linkedMapOf(
@@ -138,19 +139,30 @@ fun RulePicker(rule: ProcessRule, onSelect: (ProcessRule) -> Unit) {
             }
             DropdownMenu(
                 expanded = expanded, onDismissRequest = { expanded = false },
-                modifier = Modifier.width(anchorWidth), containerColor = colors.surface,
-                shape = RoundedCornerShape(12.dp)
+                modifier = Modifier.width(anchorWidth),
+                offset = DpOffset(0.dp, 6.dp),
+                containerColor = colors.surfaceContainerHighest,
+                shape = RoundedCornerShape(12.dp),
+                border = BorderStroke(1.dp, colors.outline)
             ) {
                 ProcessRule.entries.filter { it.stage == rule.stage }.forEachIndexed { index, option ->
+                    val active = option == rule
+                    val textColor = if (active) colors.onPrimary else colors.onSurface
                     DropdownMenuItem(
-                        text = { Text(option.shortTitle, modifier = Modifier.padding(vertical = 4.dp)) },
-                        modifier = Modifier.testTag("type_$index").semantics { selected = option == rule },
-                        trailingIcon = if (option == rule) {
-                            { Icon(Icons.Outlined.Check, null, Modifier.size(20.dp), tint = colors.primary) }
+                        text = {
+                            Text(option.shortTitle, color = textColor, modifier = Modifier.padding(vertical = 4.dp),
+                                fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal)
+                        },
+                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(if (active) colors.primary else Color.Transparent)
+                            .testTag("type_$index").semantics { selected = active },
+                        trailingIcon = if (active) {
+                            { Icon(Icons.Outlined.Check, null, Modifier.size(20.dp), tint = textColor) }
                         } else null,
                         onClick = {
                             expanded = false
-                            if (option != rule) onSelect(option)
+                            if (!active) onSelect(option)
                         }
                     )
                 }
