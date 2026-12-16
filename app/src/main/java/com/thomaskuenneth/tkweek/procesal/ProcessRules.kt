@@ -3,6 +3,9 @@ package com.thomaskuenneth.tkweek.procesal
 
 import java.util.Calendar
 
+private const val PRELIMINARY_REFERENCE_LABEL = "Fecha de emisión de la disposición fiscal"
+private const val PREPARATORY_REFERENCE_LABEL = "Fecha de emisión de la formalización"
+
 enum class ProcessStage { PRELIMINARY, PREPARATORY, CONTROL }
 
 enum class FiscalTermUnit(val title: String) {
@@ -29,7 +32,7 @@ enum class ProcessRule(
         "Investigación preparatoria ordinaria", "Ordinaria", "120 días naturales",
         "Art. 342.1 del Código Procesal Penal.",
         "Fiscal de la investigación",
-        "Fecha de referencia de la formalización",
+        PREPARATORY_REFERENCE_LABEL,
         "Usa la fecha que corresponda a la formalización según el expediente; la app no determina cuándo surte efecto una notificación."
     ),
     COMPLEX(
@@ -37,7 +40,7 @@ enum class ProcessRule(
         "Investigación preparatoria compleja", "Compleja", "8 meses calendario",
         "Art. 342.2 del CPP; arts. 183.2 y 184 del Código Civil (cómputo mensual).",
         "Fiscal de la investigación",
-        "Fecha de referencia de la formalización",
+        PREPARATORY_REFERENCE_LABEL,
         "El proceso debe haber sido declarado complejo. Usa la fecha de referencia que corresponda al expediente."
     ),
     ORDINARY_EXTENSION(
@@ -45,7 +48,7 @@ enum class ProcessRule(
         "Prórroga de la investigación ordinaria", "Prórroga ordinaria", "De 1 a 60 días naturales concedidos",
         "Art. 342.1 del Código Procesal Penal.",
         "Fiscal, por disposición motivada y por única vez",
-        "Fecha de referencia de la formalización",
+        PREPARATORY_REFERENCE_LABEL,
         "Conserva la referencia del plazo original. La prórroga se suma al vencimiento de los 120 días, solo si fue concedida.",
         supportsExtension = true
     ),
@@ -54,7 +57,7 @@ enum class ProcessRule(
         "Prórroga de la investigación compleja", "Prórroga compleja", "Hasta 8 meses concedidos judicialmente",
         "Art. 342.2 del CPP; arts. 183.2 y 184 del Código Civil (cómputo mensual).",
         "Juez de la Investigación Preparatoria, a requerimiento fiscal",
-        "Fecha de referencia de la formalización",
+        PREPARATORY_REFERENCE_LABEL,
         "Conserva la referencia del plazo original. Ingresa los meses de la resolución judicial, solo si la prórroga fue concedida.",
         supportsExtension = true
     ),
@@ -63,8 +66,8 @@ enum class ProcessRule(
         "Diligencias preliminares simples u ordinarias", "Preliminares simples", "60 días naturales",
         "Art. 334.2 del CPP; Casación 66-2010, Puno (cómputo natural).",
         "Fiscal de la investigación",
-        "Fecha de referencia del conocimiento fiscal del hecho",
-        "Verifica en el expediente cuándo tomó conocimiento la Fiscalía. La regla de 60 días no se aplica aquí a casos con detención personal.",
+        PRELIMINARY_REFERENCE_LABEL,
+        "Consulta la disposición fiscal en el expediente. El cálculo de 60 días aplica a diligencias sin persona detenida.",
         supportsCustomTerm = true
     ),
     PRELIMINARY_COMPLEX(
@@ -72,7 +75,7 @@ enum class ProcessRule(
         "Diligencias preliminares complejas", "Preliminares complejas", "Plazo total fijado en la disposición fiscal",
         "Art. 334.2 del CPP; Casación 66-2010, Puno (cómputo natural).",
         "Fiscal, según disposición motivada y características del caso",
-        "Fecha de referencia del conocimiento fiscal del hecho",
+        PRELIMINARY_REFERENCE_LABEL,
         "No se presume un número fijo por ser complejo. Ingresa el plazo total y la unidad fijados por Fiscalía; no se determina aquí su razonabilidad.",
         supportsCustomTerm = true, requiresCustomTerm = true
     ),
