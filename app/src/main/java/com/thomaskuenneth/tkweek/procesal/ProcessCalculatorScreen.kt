@@ -84,7 +84,7 @@ fun ProcessCalculatorScreen(brandName: String, publicPageUrl: String, darkMode: 
 
     BackHandler(enabled = result != null || showSources) { returnToForm() }
     if (result != null && revealResult) {
-        LogoTransition(brandName, status = "Preparando resultado…") { revealResult = false }
+        LogoTransition(brandName, darkMode, status = "Preparando resultado…") { revealResult = false }
         return
     }
     val imeVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0

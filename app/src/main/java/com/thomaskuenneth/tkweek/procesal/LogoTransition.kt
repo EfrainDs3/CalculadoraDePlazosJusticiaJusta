@@ -43,7 +43,7 @@ private data class LogoStroke(
 )
 
 @Composable
-internal fun LogoTransition(brand: String, status: String? = null, onFinished: () -> Unit) {
+internal fun LogoTransition(brand: String, darkMode: Boolean, status: String? = null, onFinished: () -> Unit) {
     val context = LocalContext.current
     val progress = remember { Animatable(0f) }
     val finish = rememberUpdatedState(onFinished)
@@ -74,7 +74,7 @@ internal fun LogoTransition(brand: String, status: String? = null, onFinished: (
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically)
     ) {
-        CompanyLogo(brand, Modifier.widthIn(max = 320.dp).fillMaxWidth()
+        CompanyLogo(brand, darkMode, Modifier.widthIn(max = 320.dp).fillMaxWidth()
             .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
             .drawWithCache {
                 val maskPaint = Paint().apply { blendMode = BlendMode.DstIn }

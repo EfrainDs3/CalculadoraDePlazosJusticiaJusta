@@ -35,7 +35,7 @@ internal fun CalculatorBar(brand: String, secondary: Boolean, darkMode: Boolean,
     Surface(color = MaterialTheme.colorScheme.surface) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Box(Modifier.widthIn(max = 640.dp).fillMaxWidth().height(56.dp).padding(horizontal = 8.dp)) {
-                CompanyLogo(brand, Modifier.align(Alignment.Center).width(142.dp).testTag("company_logo"))
+                CompanyLogo(brand, darkMode, Modifier.align(Alignment.Center).width(142.dp).testTag("company_logo"))
                 IconButton(onClick = onToggleTheme,
                     modifier = Modifier.align(Alignment.CenterEnd)) {
                     Icon(if (darkMode) Icons.Outlined.LightMode else Icons.Outlined.DarkMode,

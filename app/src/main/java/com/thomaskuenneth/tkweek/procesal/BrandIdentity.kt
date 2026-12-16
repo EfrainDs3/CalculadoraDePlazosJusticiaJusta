@@ -8,9 +8,12 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -22,7 +25,7 @@ internal val companyLogoSize = IntSize(836, 208)
 
 /** Original client artwork is rendered without its transparent outer padding. */
 @Composable
-fun CompanyLogo(brandName: String, modifier: Modifier = Modifier) {
+fun CompanyLogo(brandName: String, darkMode: Boolean, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val logo = remember(context) {
         context.assets.open("justicia-justa-logo.png").use {
@@ -32,8 +35,22 @@ fun CompanyLogo(brandName: String, modifier: Modifier = Modifier) {
     Canvas(modifier.aspectRatio(companyLogoSize.width.toFloat() / companyLogoSize.height).semantics {
         contentDescription = "$brandName · Abogados Penalistas"
     }) {
-        drawImage(logo, srcOffset = companyLogoOffset, srcSize = companyLogoSize,
-            dstSize = IntSize(size.width.toInt(), size.height.toInt()), filterQuality = FilterQuality.High)
+        val outputSize = IntSize(size.width.toInt(), size.height.toInt())
+        fun drawArtwork(tint: ColorFilter? = null) {
+            drawImage(logo, srcOffset = companyLogoOffset, srcSize = companyLogoSize,
+                dstSize = outputSize, filterQuality = FilterQuality.High, colorFilter = tint)
+        }
+
+        if (darkMode) {
+            // The subtitle is isolated below the wordmark in the original PNG.
+            val left = outputSize.width * (410 - companyLogoOffset.x) / companyLogoSize.width.toFloat()
+            val top = outputSize.height * (555 - companyLogoOffset.y) / companyLogoSize.height.toFloat()
+            val bottom = outputSize.height * (580 - companyLogoOffset.y) / companyLogoSize.height.toFloat()
+            clipRect(left = left, top = top, bottom = bottom, clipOp = ClipOp.Difference) { drawArtwork() }
+            clipRect(left = left, top = top, bottom = bottom) { drawArtwork(ColorFilter.tint(Color.White)) }
+        } else {
+            drawArtwork()
+        }
     }
 }
 

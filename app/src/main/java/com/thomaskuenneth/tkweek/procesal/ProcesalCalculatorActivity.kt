@@ -51,7 +51,7 @@ class ProcesalCalculatorActivity : ComponentActivity() {
             MaterialTheme(colorScheme = if (darkMode) BrandIdentity.dark else BrandIdentity.light) {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     if (showIntro) {
-                        LogoTransition(brandName) { showIntro = false }
+                        LogoTransition(brandName, darkMode) { showIntro = false }
                     } else {
                         ProcessCalculatorScreen(brandName, publicPageUrl, darkMode) {
                             overrideDark = !darkMode
