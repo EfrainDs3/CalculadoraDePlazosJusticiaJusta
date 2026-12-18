@@ -34,7 +34,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -53,7 +52,6 @@ fun ProcessResultScreen(result: ProcessResult, darkMode: Boolean, onBack: () -> 
                 "Cuadro de plazos procesales",
                 modifier = Modifier.fillMaxWidth().testTag("result").semantics { heading() },
                 style = MaterialTheme.typography.headlineSmall,
-                fontFamily = FontFamily.Serif,
                 textAlign = TextAlign.Center
             )
 
@@ -118,8 +116,8 @@ private fun DeadlineSummary(result: ProcessResult, darkMode: Boolean) {
     val daysLeft = DeadlineCalculator.daysUntil(due, today)
     val (container, content) = when {
         daysLeft < 0 -> colors.errorContainer to colors.onErrorContainer
-        daysLeft <= 5 -> if (darkMode) Color(0xFF513B05) to Color(0xFFFFDF86)
-            else Color(0xFFFFE39A) to Color(0xFF392800)
+        daysLeft <= 5 -> if (darkMode) Color(0xFF4D370F) to BrandIdentity.Amber
+            else BrandIdentity.Amber to BrandIdentity.Plum
         else -> colors.tertiaryContainer to colors.onTertiaryContainer
     }
     val status = when {
@@ -150,7 +148,7 @@ private fun DeadlineSummary(result: ProcessResult, darkMode: Boolean) {
             Text(
                 DeadlineCalculator.format(due),
                 modifier = Modifier.testTag(if (extended == null) "original_due" else "extended_due"),
-                style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold
+                style = MaterialTheme.typography.headlineLarge
             )
             Text(status, modifier = Modifier.testTag("deadline_status"),
                 style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
@@ -158,7 +156,7 @@ private fun DeadlineSummary(result: ProcessResult, darkMode: Boolean) {
                 HorizontalDivider(color = content.copy(alpha = 0.28f))
                 Text("Vencimiento original · calendario", style = MaterialTheme.typography.bodyMedium)
                 Text(DeadlineCalculator.format(result.originalDue), Modifier.testTag("original_due"),
-                    style = MaterialTheme.typography.titleLarge)
+                    style = MaterialTheme.typography.titleLarge.copy(fontFamily = BrandIdentity.data))
             }
             if (result.rule.isBusinessDays) {
                 Text(

@@ -33,9 +33,9 @@ def main():
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:
-            build(ROOT / "config/brand.json", root / "pending")
+            pending = build(ROOT / "config/brand.json", root / "pending")
             configured = root / "brand.json"
-            configured.write_text(json.dumps(dict(brandName="Justicia Justa · prueba", appName=apk.stem,
+            configured.write_text(json.dumps(dict(brandName="Marca de prueba", appName=apk.stem,
                 publicPageUrl=base + "/ready/", apkUrl=base + "/ready/calculadora.apk")), encoding="utf-8")
             build(configured, root / "ready", preview=True)
             shutil.copyfile(apk, root / "ready/calculadora.apk")
@@ -49,6 +49,13 @@ def main():
                     for width in (390, 768, 1440):
                         page.set_viewport_size({"width": width, "height": 900})
                         page.goto(base + f"/{mode}/", wait_until="networkidle")
+                        brand = pending["brandName"] if mode == "pending" else "Marca de prueba"
+                        logo = page.locator("header img")
+                        assert logo.get_attribute("alt") == brand
+                        assert logo.evaluate("img => img.complete && img.naturalWidth > 0")
+                        assert brand in page.title()
+                        assert page.evaluate("""["600 24px Fraunces", "16px Manrope", '500 12px "JetBrains Mono"']
+                            .every(font => document.fonts.check(font))""")
                         assert page.locator("h1").inner_text() == "Calculadora de\nplazos procesales"
                         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), (mode, width)
                         assert page.locator("#download").inner_text() == "Descargar para Android"

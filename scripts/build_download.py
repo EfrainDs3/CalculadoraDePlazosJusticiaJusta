@@ -33,7 +33,15 @@ def build(config_path, output, preview=False):
     for name in ("index.html", "styles.css", "page.js"):
         shutil.copyfile(ROOT / "web/download" / name, output / name)
     shutil.copyfile(ROOT / "LICENSE", output / "LICENSE.txt")
-    shutil.copyfile(ROOT / "branding/justicia-justa-logo.png", output / "logo.png")
+    android = ROOT / "app/src/main"
+    shutil.copyfile(android / "res/drawable-nodpi/algoritmia_logo_light.png", output / "logo.png")
+    shutil.copyfile(android / "res/mipmap-xhdpi/ic_launcher.png", output / "icon.png")
+    fonts = output / "fonts"
+    fonts.mkdir(exist_ok=True)
+    for font in (android / "res/font").glob("*.ttf"):
+        shutil.copyfile(font, fonts / font.name)
+    for license_file in (android / "assets/licenses").glob("*-OFL.txt"):
+        shutil.copyfile(license_file, fonts / license_file.name)
     # Escaping '<' also makes this safe if embedded in a script tag by the host CMS.
     payload = json.dumps(config, ensure_ascii=True).replace("<", "\\u003c")
     (output / "config.js").write_text("window.DOWNLOAD_CONFIG = " + payload + ";\n", encoding="utf-8")

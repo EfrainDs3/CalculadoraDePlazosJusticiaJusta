@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Start-Process -FilePath \"C:/Users/santi/AppData/Local/Android/Sdk/emulator/emulator.exe\" -ArgumentList \"-avd\",\"Flutter_API_36\" -WindowStyle Normal; \"started\")",
+      "PowerShell(.\\\\gradlew.bat :app:assembleDebug --console=plain 2>&1)",
+      "PowerShell($adb=\"C:/Users/santi/AppData/Local/Android/Sdk/platform-tools/adb.exe\"; $out=\"C:\\\\Users\\\\santi\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\s\\\\037080545695\\\\scratchpad\\\\screen.png\"; & $adb exec-out screencap -p | Set-Content -Path $out -Encoding Byte -ErrorAction SilentlyContinue; cmd /c \"`\"$adb`\" exec-out screencap -p > `\"$out`\"\"; \\(Get-Item $out\\).Length)"
+    ]
+  }
+}

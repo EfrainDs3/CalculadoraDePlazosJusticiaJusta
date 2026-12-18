@@ -47,7 +47,7 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 
 private val stageLabels = linkedMapOf(
-    ProcessStage.PRELIMINARY to "Preliminares",
+    ProcessStage.PRELIMINARY to "Preliminar",
     ProcessStage.PREPARATORY to "Preparatoria"
 )
 internal val calculatorStages: Set<ProcessStage> = stageLabels.keys
@@ -64,7 +64,7 @@ fun StageSection(stage: ProcessStage, onSelect: (ProcessStage) -> Unit) {
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Etapa procesal", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+        Text("Etapa de investigación:", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
         BoxWithConstraints(
             Modifier.fillMaxWidth().background(colors.surfaceVariant, RoundedCornerShape(14.dp))
                 .selectableGroup().padding(4.dp)
@@ -94,7 +94,7 @@ private fun StageSegment(option: ProcessStage, label: String, active: Boolean,
     val colors = MaterialTheme.colorScheme
     Box(
         modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(10.dp))
-            .background(if (active) colors.primary else Color.Transparent)
+            .background(if (active) colors.secondary else Color.Transparent)
             .testTag("stage_${option.name}")
             .selectable(active, role = Role.RadioButton, onClick = { if (!active) onSelect(option) })
             .padding(horizontal = 6.dp, vertical = 8.dp),
@@ -104,7 +104,7 @@ private fun StageSegment(option: ProcessStage, label: String, active: Boolean,
             label,
             style = MaterialTheme.typography.labelLarge,
             fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
-            color = if (active) colors.onPrimary else colors.onSurfaceVariant,
+            color = if (active) colors.onSecondary else colors.onSurfaceVariant,
             textAlign = TextAlign.Center
         )
     }
@@ -131,7 +131,7 @@ fun RulePicker(rule: ProcessRule, onSelect: (ProcessRule) -> Unit) {
                 ) {
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(rule.shortTitle, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
-                        Text(rule.termHint, style = MaterialTheme.typography.bodySmall, color = colors.primary)
+                        Text(rule.termHint, style = MaterialTheme.typography.bodySmall.copy(fontFamily = BrandIdentity.data), color = colors.primary)
                     }
                     Icon(if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
                         contentDescription = null, tint = colors.primary)

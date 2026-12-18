@@ -18,6 +18,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toArgb
 import org.json.JSONObject
 import java.util.Locale
 
@@ -45,10 +46,11 @@ class ProcesalCalculatorActivity : ComponentActivity() {
             val darkMode = overrideDark ?: systemDark
             LaunchedEffect(darkMode) {
                 val style = if (darkMode) SystemBarStyle.dark(Color.TRANSPARENT)
-                    else SystemBarStyle.light(Color.TRANSPARENT, 0xFF203137.toInt())
+                    else SystemBarStyle.light(Color.TRANSPARENT, BrandIdentity.Plum.toArgb())
                 enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
             }
-            MaterialTheme(colorScheme = if (darkMode) BrandIdentity.dark else BrandIdentity.light) {
+            MaterialTheme(colorScheme = if (darkMode) BrandIdentity.dark else BrandIdentity.light,
+                typography = BrandIdentity.typography) {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     if (showIntro) {
                         LogoTransition(brandName, darkMode) { showIntro = false }

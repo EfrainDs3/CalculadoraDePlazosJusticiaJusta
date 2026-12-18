@@ -1,21 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="CalculatorTheme" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">#007D80</item>
+        <item name="colorPrimary">#A400A6</item>
         <item name="colorOnPrimary">#FFFFFF</item>
-        <item name="colorSecondary">#006C70</item>
-        <item name="colorSurface">#FFFFFF</item>
-        <item name="android:windowBackground">#F4F8F9</item>
+        <item name="colorSecondary">#1E0B1A</item>
+        <item name="colorSurface">@color/calculator_window</item>
+        <item name="android:windowBackground">@color/calculator_window</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowSplashScreenBackground">#F4F8F9</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/justicia_symbol</item>
+        <item name="android:windowSplashScreenBackground">@color/calculator_window</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/algoritmia_foreground</item>
     </style>
     <style name="CalculatorCalendarLight" parent="@android:style/Theme.Material.Light.Dialog.Alert">
-        <item name="android:colorAccent">#007D80</item>
+        <item name="android:colorAccent">#A400A6</item>
+        <item name="android:colorBackground">#FBF7F2</item>
+        <item name="android:colorBackgroundFloating">#FBF7F2</item>
+        <item name="android:datePickerStyle">@style/CalculatorDayPickerLight</item>
     </style>
     <style name="CalculatorCalendarDark" parent="@android:style/Theme.Material.Dialog.Alert">
-        <item name="android:colorAccent">#65DBD4</item>
+        <item name="android:colorAccent">#FFD136</item>
+        <item name="android:colorBackground">#2E1429</item>
+        <item name="android:colorBackgroundFloating">#2E1429</item>
+        <item name="android:datePickerStyle">@style/CalculatorDayPickerDark</item>
     </style>
+    <style name="CalculatorDayPickerLight" parent="@android:style/Widget.Material.Light.DatePicker">
+        <item name="android:headerBackground">#1E0B1A</item>
+    </style>
+    <style name="CalculatorDayPickerDark" parent="@android:style/Widget.Material.DatePicker">
+        <item name="android:headerBackground">#1E0B1A</item>
+    </style>
+    <color name="calculator_window">#FBF7F2</color>
 </resources>

@@ -173,6 +173,7 @@ fun ProcessCalculatorScreen(brandName: String, publicPageUrl: String, darkMode: 
                                 submitted = true
                             },
                                 modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("calculate"),
+                                colors = ButtonDefaults.buttonColors(containerColor = BrandIdentity.Gold, contentColor = BrandIdentity.Plum),
                                 shape = RoundedCornerShape(14.dp)) {
                                 Text("Calcular vencimiento", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                                 Spacer(Modifier.width(10.dp))
@@ -192,6 +193,7 @@ private fun ReferenceField(rule: ProcessRule, date: String, darkMode: Boolean, o
     val focus = LocalFocusManager.current
     Text(rule.referenceLabel, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
     OutlinedTextField(value = date, onValueChange = onChange, singleLine = true,
+        textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = BrandIdentity.data),
         modifier = Modifier.fillMaxWidth().testTag("reference").semantics { contentDescription = rule.referenceLabel },
         placeholder = { Text("dd/mm/aaaa") }, shape = RoundedCornerShape(12.dp),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text, imeAction = ImeAction.Done),

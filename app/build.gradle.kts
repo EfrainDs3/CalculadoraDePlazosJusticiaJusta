@@ -41,7 +41,6 @@ android {
     }
 
     sourceSets.getByName("main").assets.srcDir(rootProject.file("config"))
-    sourceSets.getByName("main").assets.srcDir(rootProject.file("branding"))
 
     buildTypes {
         debug {
